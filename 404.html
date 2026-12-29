@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>404 · To-Boo</title>
+<link rel="icon" href="/to-boo/img/icono.png">
+<style>
+@font-face{font-family:Figtree;src:url(/to-boo/fuentes/Figtree.ttf);font-weight:300 900;font-display:swap}
+body{margin:0;min-height:100vh;display:grid;place-content:center;justify-items:center;gap:16px;padding:24px;box-sizing:border-box;text-align:center;background:#17141F;color:#F4F0FA;font:400 18px/1.5 Figtree,system-ui,sans-serif}
+svg{width:min(260px,60vw);border-radius:50%}
+h1{margin:8px 0 0;font-size:clamp(28px,7vw,40px);line-height:1.15;font-weight:600}
+p{margin:0;color:#B8B0C8}
+a{margin-top:12px;padding:14px 28px;border-radius:28px;background:#F4F0FA;color:#1F1B33;font-weight:600;text-decoration:none}
+a:focus-visible{outline:3px solid #A79BE0;outline-offset:3px}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" fill="#25213F"/><g><path d="M66 74L-14 38V112L66 82z" fill="#EAD9A6" opacity=".9"></path></g><path d="M-4 104q64-14 128 0v20H-4z" fill="#15122A"></path><g transform="translate(26 4)"><path d="M60 26c-15 0-22 10-23 25c-1 18-6 34-9 50h64c-3-16-8-32-9-50c-1-15-8-25-23-25z" fill="#F3F0F7"></path><g stroke="#CFC8DB" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M46 62q-2 20-6 36M75 60q2 20 5 38M61 74q0 12-1 24"></path></g><ellipse cx="34" cy="100.5" rx="6.4" ry="4.6" fill="#F3F0F7"></ellipse><ellipse cx="44.5" cy="100.5" rx="6.4" ry="4.6" fill="#F3F0F7"></ellipse><ellipse cx="55" cy="100.5" rx="6.4" ry="4.6" fill="#F3F0F7"></ellipse><ellipse cx="65" cy="100.5" rx="6.4" ry="4.6" fill="#F3F0F7"></ellipse><ellipse cx="75.5" cy="100.5" rx="6.4" ry="4.6" fill="#F3F0F7"></ellipse><ellipse cx="86" cy="100.5" rx="6.4" ry="4.6" fill="#F3F0F7"></ellipse><g fill="#1C1830"><ellipse cx="48" cy="50" rx="3.200" ry="5.200"></ellipse><ellipse cx="61" cy="50" rx="3.200" ry="5.200"></ellipse></g></g><g><rect x="63" y="73" width="8" height="10" rx="2" fill="#E2C48F"></rect><rect x="69" y="74.500" width="15" height="7" rx="2.500" fill="#6F6A85"></rect><path d="M88 78h-6" stroke="#CFC8DB" stroke-width="12" stroke-linecap="round"></path><path d="M89 78h-7" stroke="#F3F0F7" stroke-width="9.600" stroke-linecap="round"></path></g></svg>
+<h1>Ni rastro de esta página</h1>
+<p>Boo ya buscó. Puede que la dirección tenga un error.</p>
+<a href="/to-boo/">Ir a To-Boo</a>
+<script>
+// La misma página sirve para cualquier dirección que no exista.
+const t = {
+  en: ['No trace of this page', 'Boo already looked. The address may have a typo.', 'Go to To-Boo'],
+  pt: ['Nem sinal desta página', 'O Boo já procurou. O endereço pode estar errado.', 'Ir para o To-Boo'],
+};
+let x = null;
+try { x = localStorage.getItem('idioma'); } catch {}
+x = [x, ...navigator.languages.map(l => l.slice(0, 2)), 'en'].find(l => l === 'es' || t[l]);
+if (t[x]) {
+  document.documentElement.lang = x === 'pt' ? 'pt-BR' : x;
+  ['h1', 'p', 'a'].forEach((e, i) => document.querySelector(e).textContent = t[x][i]);
+}
+</script>
+</body>
+</html>
