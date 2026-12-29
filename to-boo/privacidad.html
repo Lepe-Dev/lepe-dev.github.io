@@ -9,36 +9,36 @@
 <link rel="icon" href="img/icono.png">
 <style>
 @font-face{font-family:Figtree;src:url(fuentes/Figtree.ttf);font-weight:300 900;font-display:swap}
-:root{color-scheme:light dark;--fondo:light-dark(#fff,#17141F);--tinta:light-dark(#1F1B33,#F4F0FA);--suave:light-dark(#5B566B,#B8B0C8);--linea:light-dark(#DDD6EE,#433B66)}
-:root[data-tema=claro]{color-scheme:light}:root[data-tema=oscuro]{color-scheme:dark}
+:root{color-scheme:light dark;--background:light-dark(#fff,#17141F);--text:light-dark(#1F1B33,#F4F0FA);--muted:light-dark(#5B566B,#B8B0C8);--line:light-dark(#DDD6EE,#433B66)}
+:root[data-theme=claro]{color-scheme:light}:root[data-theme=oscuro]{color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;background:var(--fondo);color:var(--tinta);font:400 17px/1.6 Figtree,system-ui,sans-serif}
+body{margin:0;background:var(--background);color:var(--text);font:400 17px/1.6 Figtree,system-ui,sans-serif}
 header,main{max-width:720px;margin:auto;padding:20px 24px}
 header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px}
 a{color:inherit;text-underline-offset:4px}
-.marca{display:flex;align-items:center;gap:10px;min-height:48px;font-size:22px;font-weight:600;text-decoration:none}
-.marca img{border-radius:12px}
+.brand{display:flex;align-items:center;gap:10px;min-height:48px;font-size:22px;font-weight:600;text-decoration:none}
+.brand img{border-radius:12px}
 nav{display:flex;gap:4px}
 nav a{padding:12px;text-decoration:none;font-weight:500}
 nav a[aria-current]{font-weight:600;text-decoration:underline;text-decoration-thickness:2px}
 main{padding-bottom:96px}
 h1{margin:24px 0 8px;font-size:clamp(32px,7vw,44px);line-height:1.1;font-weight:600;letter-spacing:-.02em}
-h2{margin:56px 0 0;padding-top:28px;border-top:1px solid var(--linea);font-size:28px;line-height:1.2;font-weight:600}
+h2{margin:56px 0 0;padding-top:28px;border-top:1px solid var(--line);font-size:28px;line-height:1.2;font-weight:600}
 h3{margin:28px 0 4px;font-size:19px;font-weight:600}
 p{margin:0 0 12px}ul{margin:0 0 12px;padding-left:22px}li{margin:6px 0}
-.fecha{color:var(--suave)}
+.date{color:var(--muted)}
 :focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:6px}
 </style>
 </head>
 <body>
 <header>
-  <a class="marca" href="./"><img src="img/icono.png" width="40" height="40" alt="">To-Boo</a>
+  <a class="brand" href="./"><img src="img/icono.png" width="40" height="40" alt="">To-Boo</a>
   <nav><a href="#es" lang="es">Español</a><a href="#en" lang="en">English</a><a href="#pt" lang="pt-BR">Português</a></nav>
 </header>
 
-<main id="texto-es" lang="es">
+<main id="text-es" lang="es">
 <h1>Privacidad y términos</h1>
-<p class="fecha">Vigente desde el 29 de diciembre de 2026.</p>
+<p class="date">Vigente desde el 29 de diciembre de 2026.</p>
 <p>To-Boo es una app de Lepe Dev. Funciona sin cuentas y sin internet: lo que anotas queda en tu teléfono, y Lepe Dev no lo recibe.</p>
 
 <h2>Privacidad</h2>
@@ -61,7 +61,7 @@ p{margin:0 0 12px}ul{margin:0 0 12px;padding-left:22px}li{margin:6px 0}
 <h3>Esta página web</h3>
 <p>No usa cookies. Contamos las visitas con <a href="https://www.goatcounter.com/help/privacy">GoatCounter</a>, para saber cuánta gente llega y en qué idiomas conviene tener To-Boo. Anota la página visitada, desde qué sitio llegaste, el país o la región, el idioma, el navegador, el sistema, el tamaño de la pantalla y si tocaste Descargar. Para no contarte dos veces usa tu dirección IP hasta 8 horas, sin guardarla. Los datos quedan en Alemania y Finlandia, y no sirven para saber quién eres. La app no cuenta nada.</p>
 <p>Tu navegador recuerda el idioma, el modo claro u oscuro y la sábana que elegiste. La página está alojada en GitHub Pages, y GitHub registra la dirección IP de quienes la visitan, por seguridad. Lo explica en su <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">declaración de privacidad</a>, en inglés.</p>
-<div data-aportes hidden>
+<div data-contributions hidden>
 <h3>Aportes</h3>
 <p>Los aportes se pagan en Mercado Pago o PayPal, con las condiciones de cada servicio. Lepe Dev no ve los datos de tu tarjeta, pero sí puede ver los que esos servicios muestran a quien recibe un pago, como tu nombre o tu correo.</p>
 </div>
@@ -75,7 +75,7 @@ p{margin:0 0 12px}ul{margin:0 0 12px;padding-left:22px}li{margin:6px 0}
 <p>Como todo está en tu teléfono, si lo pierdes o desinstalas la app sin un respaldo, no podemos recuperarlo.</p>
 <h3>Sin garantías</h3>
 <p>To-Boo se ofrece gratis y tal como está. Puede tener fallas y cambiar. Hasta donde la ley lo permite, Lepe Dev no responde por los daños que resulten de usarla. Esto no limita los derechos que la ley te da.</p>
-<div data-aportes hidden>
+<div data-contributions hidden>
 <h3>Los aportes son voluntarios</h3>
 <p>No compran nada ni desbloquean funciones.</p>
 </div>
@@ -83,9 +83,9 @@ p{margin:0 0 12px}ul{margin:0 0 12px;padding-left:22px}li{margin:6px 0}
 <p>Si esto cambia, la nueva versión y su fecha estarán en esta página. Para cualquier duda, escribe a <a href="mailto:clepe.dev@gmail.com?subject=Privacidad%20de%20To-Boo">clepe.dev@gmail.com</a>.</p>
 </main>
 
-<main id="texto-en" lang="en">
+<main id="text-en" lang="en">
 <h1>Privacy and terms</h1>
-<p class="fecha">Effective December 29, 2026.</p>
+<p class="date">Effective December 29, 2026.</p>
 <p>To-Boo is an app by Lepe Dev. It works without accounts and without internet: what you write stays on your phone, and Lepe Dev never receives it.</p>
 
 <h2>Privacy</h2>
@@ -108,7 +108,7 @@ p{margin:0 0 12px}ul{margin:0 0 12px;padding-left:22px}li{margin:6px 0}
 <h3>This website</h3>
 <p>It doesn’t use cookies. We count visits with <a href="https://www.goatcounter.com/help/privacy">GoatCounter</a>, to know how many people come by and which languages To-Boo should support. It records the page visited, the site you came from, your country or region, language, browser, system, screen size and whether you tapped Download. To avoid counting you twice, it uses your IP address for up to 8 hours, without storing it. The data is kept in Germany and Finland, and it can’t tell us who you are. The app doesn’t count anything.</p>
 <p>Your browser remembers the language, light or dark mode and the sheet you picked. The page is hosted on GitHub Pages, and GitHub logs visitors’ IP addresses for security. See its <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">privacy statement</a>.</p>
-<div data-aportes hidden>
+<div data-contributions hidden>
 <h3>Contributions</h3>
 <p>Contributions are paid through Mercado Pago or PayPal, under each service’s terms. Lepe Dev doesn’t see your card details, but may see what those services show to whoever receives a payment, such as your name or email.</p>
 </div>
@@ -122,7 +122,7 @@ p{margin:0 0 12px}ul{margin:0 0 12px;padding-left:22px}li{margin:6px 0}
 <p>Because everything is on your phone, if you lose it or uninstall the app without a backup, we can’t recover it.</p>
 <h3>No warranty</h3>
 <p>To-Boo is offered for free and as is. It may have bugs and it may change. To the extent the law allows, Lepe Dev is not liable for damages that result from using it. This doesn’t limit the rights the law gives you.</p>
-<div data-aportes hidden>
+<div data-contributions hidden>
 <h3>Contributions are voluntary</h3>
 <p>They don’t buy anything or unlock features.</p>
 </div>
@@ -130,9 +130,9 @@ p{margin:0 0 12px}ul{margin:0 0 12px;padding-left:22px}li{margin:6px 0}
 <p>If this changes, the new version and its date will be on this page. If you have any questions, write to <a href="mailto:clepe.dev@gmail.com?subject=To-Boo%20privacy">clepe.dev@gmail.com</a>.</p>
 </main>
 
-<main id="texto-pt" lang="pt-BR">
+<main id="text-pt" lang="pt-BR">
 <h1>Privacidade e termos</h1>
-<p class="fecha">Em vigor desde 29 de dezembro de 2026.</p>
+<p class="date">Em vigor desde 29 de dezembro de 2026.</p>
 <p>O To-Boo é um app da Lepe Dev. Funciona sem contas e sem internet: o que você anota fica no seu celular, e a Lepe Dev não recebe nada.</p>
 
 <h2>Privacidade</h2>
@@ -155,7 +155,7 @@ p{margin:0 0 12px}ul{margin:0 0 12px;padding-left:22px}li{margin:6px 0}
 <h3>Este site</h3>
 <p>Não usa cookies. Contamos as visitas com o <a href="https://www.goatcounter.com/help/privacy">GoatCounter</a>, para saber quanta gente chega e em quais idiomas vale a pena ter o To-Boo. Ele anota a página visitada, de qual site você veio, o país ou a região, o idioma, o navegador, o sistema, o tamanho da tela e se você tocou em Baixar. Para não contar você duas vezes, usa seu endereço IP por até 8 horas, sem guardá-lo. Os dados ficam na Alemanha e na Finlândia e não servem para saber quem você é. O app não conta nada.</p>
 <p>O navegador lembra o idioma, o modo claro ou escuro e o lençol que você escolheu. O site fica no GitHub Pages, e o GitHub registra o endereço IP de quem visita, por segurança. Veja a <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">declaração de privacidade</a> dele, em inglês.</p>
-<div data-aportes hidden>
+<div data-contributions hidden>
 <h3>Apoios</h3>
 <p>Os apoios são pagos no Mercado Pago ou no PayPal, com as condições de cada serviço. A Lepe Dev não vê os dados do seu cartão, mas pode ver o que esses serviços mostram a quem recebe um pagamento, como seu nome ou e-mail.</p>
 </div>
@@ -169,7 +169,7 @@ p{margin:0 0 12px}ul{margin:0 0 12px;padding-left:22px}li{margin:6px 0}
 <p>Como tudo está no seu celular, se você perder o aparelho ou desinstalar o app sem um backup, não temos como recuperar.</p>
 <h3>Sem garantias</h3>
 <p>O To-Boo é oferecido de graça e como está. Pode ter falhas e mudar. Até onde a lei permite, a Lepe Dev não responde por danos causados pelo uso. Isso não limita os direitos que a lei garante a você.</p>
-<div data-aportes hidden>
+<div data-contributions hidden>
 <h3>Os apoios são voluntários</h3>
 <p>Não compram nada nem desbloqueiam funções.</p>
 </div>
@@ -178,23 +178,23 @@ p{margin:0 0 12px}ul{margin:0 0 12px;padding-left:22px}li{margin:6px 0}
 </main>
 
 <script>
-// Muestra un solo idioma: el del enlace, el elegido antes o el del equipo.
-const lee = k => { try { return localStorage.getItem(k); } catch { return null; } };
-if (lee('modo')) document.documentElement.dataset.tema = lee('modo');
-function idioma() {
-  const x = [location.hash.slice(1), lee('idioma'), ...navigator.languages.map(l => l.slice(0, 2)), 'en'].find(l => ['es', 'en', 'pt'].includes(l));
-  for (const m of document.querySelectorAll('main')) m.hidden = m.id !== `texto-${x}`;
+// Shows a single language: the one in the link, the one picked before or the device language.
+const read = k => { try { return localStorage.getItem(k); } catch { return null; } };
+if (read('modo')) document.documentElement.dataset.theme = read('modo');
+function showLanguage() {
+  const x = [location.hash.slice(1), read('idioma'), ...navigator.languages.map(l => l.slice(0, 2)), 'en'].find(l => ['es', 'en', 'pt'].includes(l));
+  for (const m of document.querySelectorAll('main')) m.hidden = m.id !== `text-${x}`;
   for (const a of document.querySelectorAll('nav a')) a.hash === '#' + x ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
-  const m = document.getElementById(`texto-${x}`);
+  const m = document.getElementById(`text-${x}`);
   document.documentElement.lang = m.lang;
   document.title = m.querySelector('h1').textContent + ' · To-Boo';
-  document.querySelector('.marca').href = location.protocol === 'file:' ? 'index.html' : x + '/';
+  document.querySelector('.brand').href = location.protocol === 'file:' ? 'index.html' : x + '/';
   scrollTo(0, 0);
 }
-onhashchange = idioma;
-idioma();
+onhashchange = showLanguage;
+showLanguage();
 </script>
-<!-- Cuenta las visitas sin cookies. El panel está en clepedev.goatcounter.com. -->
+<!-- Counts visits without cookies. The dashboard is at clepedev.goatcounter.com. -->
 <script data-goatcounter="https://clepedev.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

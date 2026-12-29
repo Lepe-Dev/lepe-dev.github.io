@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="es" data-idioma="es">
+<html lang="es" data-language="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>To-Boo: app de recordatorios para Android, gratis y sin anuncios</title>
 <meta name="description" content="App de recordatorios para Android, gratis y sin anuncios. Te dice cuándo hiciste algo por última vez, qué está por vencer y dónde guardaste cada objeto.">
-<!-- publicar.dart cambia esto en cada idioma -->
+<!-- publish.dart changes this for each language -->
 <link rel="canonical" href="https://lepe-dev.github.io/to-boo/es/">
 <link rel="alternate" hreflang="es" href="https://lepe-dev.github.io/to-boo/es/">
 <link rel="alternate" hreflang="en" href="https://lepe-dev.github.io/to-boo/en/">
@@ -28,11 +28,11 @@
 <style>
 @font-face{font-family:Figtree;src:url(../fuentes/Figtree.ttf);font-weight:300 900;font-display:swap}
 :root{color-scheme:light dark;
-  --fondo:light-dark(#fff,#17141F);--tinta:light-dark(#1F1B33,#F4F0FA);--suave:light-dark(#5B566B,#B8B0C8);
-  --relleno:light-dark(#EFECF4,#2C2738);--borde:light-dark(#8B829C,#80778F);--boton:light-dark(#1F1B33,#F4F0FA);--sobre:light-dark(#fff,#1F1B33)}
+  --background:light-dark(#fff,#17141F);--text:light-dark(#1F1B33,#F4F0FA);--muted:light-dark(#5B566B,#B8B0C8);
+  --fill:light-dark(#EFECF4,#2C2738);--border:light-dark(#8B829C,#80778F);--button:light-dark(#1F1B33,#F4F0FA);--on-button:light-dark(#fff,#1F1B33)}
 html{scroll-padding-top:72px}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--fondo);color:var(--tinta);font:400 17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--background);color:var(--text);font:400 17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,p{margin:0}
 h1,h2{font-weight:600;line-height:1.06;letter-spacing:-.02em;text-wrap:balance}
 h1{font-size:clamp(36px,5.2vw,64px)}
@@ -41,261 +41,261 @@ h3{font-size:22px;font-weight:600;line-height:1.25}
 img{max-width:100%;height:auto;display:block}
 a{color:inherit}
 button,input,select{font:inherit;color:inherit}
-section:focus,#portada:focus{outline:none}
+section:focus,#hero:focus{outline:none}
 :focus-visible{outline:3px solid currentColor;outline-offset:3px}
-.banda{padding:clamp(56px,8vw,112px) max(5vw,20px)}
-.ancho{max-width:1120px;margin:auto}
-.boton{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border:0;border-radius:27px;background:var(--boton);color:var(--sobre);font-weight:600;text-decoration:none;cursor:pointer}
-.nota{color:var(--suave);font-size:15px}
+.band{padding:clamp(56px,8vw,112px) max(5vw,20px)}
+.container{max-width:1120px;margin:auto}
+.button{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border:0;border-radius:27px;background:var(--button);color:var(--on-button);font-weight:600;text-decoration:none;cursor:pointer}
+.note{color:var(--muted);font-size:15px}
 
-/* Portada: el color de fondo es el del estado de Boo */
-.portada{background:var(--campo);color:var(--letra);transition:background .5s,color .3s}
-#barra{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(5vw,20px,(100% - 1120px)/2);background:var(--campo);color:var(--letra);border-bottom:1px solid transparent;transition:background .3s,color .3s}
-#barra.pasada{background:var(--fondo);color:var(--tinta);border-color:var(--relleno)}
-.marca{text-decoration:none;display:flex;align-items:center;gap:10px;font-size:22px;font-weight:600}
-#barra .marca,.enlaces,.lengua,nav button{flex:none}
-.marca img{width:40px;height:40px;border-radius:12px}
-nav,.enlaces{display:flex;align-items:center;gap:24px}
-.lengua{position:relative;display:block}
-.lengua svg{position:absolute;top:12px;left:13px;width:20px;height:20px;pointer-events:none}
-.lengua .flecha{top:15px;left:auto;right:13px;width:14px;height:14px;stroke-width:3}
-.lengua select{height:44px;padding:0 34px 0 39px;border:2px solid currentColor;border-radius:22px;background:none;-webkit-appearance:none;appearance:none;font-weight:600;cursor:pointer}
-.lengua option{background:#fff;color:#1F1B33}
+/* Hero: its background is the color of Boo’s current state */
+.hero{background:var(--backdrop);color:var(--ink);transition:background .5s,color .3s}
+#bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(5vw,20px,(100% - 1120px)/2);background:var(--backdrop);color:var(--ink);border-bottom:1px solid transparent;transition:background .3s,color .3s}
+#bar.scrolled{background:var(--background);color:var(--text);border-color:var(--fill)}
+.brand{text-decoration:none;display:flex;align-items:center;gap:10px;font-size:22px;font-weight:600}
+#bar .brand,.links,.language,nav button{flex:none}
+.brand img{width:40px;height:40px;border-radius:12px}
+nav,.links{display:flex;align-items:center;gap:24px}
+.language{position:relative;display:block}
+.language svg{position:absolute;top:12px;left:13px;width:20px;height:20px;pointer-events:none}
+.language .arrow{top:15px;left:auto;right:13px;width:14px;height:14px;stroke-width:3}
+.language select{height:44px;padding:0 34px 0 39px;border:2px solid currentColor;border-radius:22px;background:none;-webkit-appearance:none;appearance:none;font-weight:600;cursor:pointer}
+.language option{background:#fff;color:#1F1B33}
 [hidden]{display:none!important}
 nav button{width:44px;height:44px;margin-left:-12px;padding:9px;border:2px solid currentColor;border-radius:50%;background:none;cursor:pointer}
 nav svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-[aria-checked=true] .luna,[aria-checked=false] .sol{display:none}
-:root[data-tema=claro]{color-scheme:light}:root[data-tema=oscuro]{color-scheme:dark}
+[aria-checked=true] .moon,[aria-checked=false] .sun{display:none}
+:root[data-theme=claro]{color-scheme:light}:root[data-theme=oscuro]{color-scheme:dark}
 nav a{text-decoration:none;padding:10px 0}
 nav a:hover{text-decoration:underline;text-underline-offset:5px}
-.dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:center}
-.portada .dos{padding:clamp(12px,3vw,40px) max(5vw,20px,(100% - 1120px)/2) clamp(48px,6vw,80px)}
-.portada .texto>p{font-size:19px;margin:22px 0 30px;max-width:30em}
-.portada .boton{background:var(--letra);color:var(--campo)}
-.juego{display:grid;justify-items:center;text-align:center}
-.circulo{position:relative;width:min(100%,400px);aspect-ratio:1}
-.anillo{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
-.anillo circle{fill:none;stroke:currentColor;stroke-width:3.4}
-.anillo .pista{opacity:.2}
-.anillo .avance{stroke-dasharray:101 101;transition:stroke-dashoffset .5s}
-.escena{position:absolute;inset:5.5%;border-radius:50%;overflow:hidden;background:var(--campo);transition:background .5s;isolation:isolate}
-.escena svg{position:absolute;inset:0;width:100%;height:100%}
-.escena.marcando svg{transition:transform 1.2s cubic-bezier(.5,0,.2,1)}
-.juego h3{margin-top:16px}
-.juego output{min-height:1.6em}
-.dia{width:min(100%,360px);margin-top:12px}
-.dia input{width:100%;height:44px;margin:0;background:none;-webkit-appearance:none;appearance:none;cursor:grab}
-.dia input::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:color-mix(in srgb,currentColor 30%,transparent)}
-.dia input::-moz-range-track{height:6px;border-radius:3px;background:color-mix(in srgb,currentColor 30%,transparent)}
-.dia input::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-12px;border-radius:50%;background:var(--letra)}
-.dia input::-moz-range-thumb{width:30px;height:30px;border:0;border-radius:50%;background:var(--letra)}
-.puntas{display:flex;justify-content:space-between;font-size:15px}
-.hecho{margin-top:10px;min-height:48px;padding:0 22px;border:2px solid currentColor;border-radius:24px;background:none;font-weight:600;cursor:pointer}
+.columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:center}
+.hero .columns{padding:clamp(12px,3vw,40px) max(5vw,20px,(100% - 1120px)/2) clamp(48px,6vw,80px)}
+.hero .text>p{font-size:19px;margin:22px 0 30px;max-width:30em}
+.hero .button{background:var(--ink);color:var(--backdrop)}
+.demo{display:grid;justify-items:center;text-align:center}
+.circle{position:relative;width:min(100%,400px);aspect-ratio:1}
+.ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke:currentColor;stroke-width:3.4}
+.ring .track{opacity:.2}
+.ring .progress{stroke-dasharray:101 101;transition:stroke-dashoffset .5s}
+.scene{position:absolute;inset:5.5%;border-radius:50%;overflow:hidden;background:var(--backdrop);transition:background .5s;isolation:isolate}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.scene.marking svg{transition:transform 1.2s cubic-bezier(.5,0,.2,1)}
+.demo h3{margin-top:16px}
+.demo output{min-height:1.6em}
+.day{width:min(100%,360px);margin-top:12px}
+.day input{width:100%;height:44px;margin:0;background:none;-webkit-appearance:none;appearance:none;cursor:grab}
+.day input::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:color-mix(in srgb,currentColor 30%,transparent)}
+.day input::-moz-range-track{height:6px;border-radius:3px;background:color-mix(in srgb,currentColor 30%,transparent)}
+.day input::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-12px;border-radius:50%;background:var(--ink)}
+.day input::-moz-range-thumb{width:30px;height:30px;border:0;border-radius:50%;background:var(--ink)}
+.ends{display:flex;justify-content:space-between;font-size:15px}
+.done{margin-top:10px;min-height:48px;padding:0 22px;border:2px solid currentColor;border-radius:24px;background:none;font-weight:600;cursor:pointer}
 
-/* Las tres pantallas */
-.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:clamp(32px,5vw,64px)}
-.tres h3{margin:26px 0 6px}
-.tres p{color:var(--suave)}
-.tel{aspect-ratio:780/1600;border:7px solid #1F1B33;border-radius:36px;overflow:hidden;background:var(--fondo);width:100%;max-width:330px}
-:root .tel{border-color:light-dark(#1F1B33,#433B66)}
+/* The three app screens */
+.screens{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:clamp(32px,5vw,64px)}
+.screens h3{margin:26px 0 6px}
+.screens p{color:var(--muted)}
+.phone{aspect-ratio:780/1600;border:7px solid #1F1B33;border-radius:36px;overflow:hidden;background:var(--background);width:100%;max-width:330px}
+:root .phone{border-color:light-dark(#1F1B33,#433B66)}
 
-.horas{background:#4FB0A6;color:#10262A}
-.horas p{margin-top:18px;font-size:19px;max-width:30em}
-.redondo{width:min(100%,340px);aspect-ratio:1;border-radius:50%;overflow:hidden;margin:auto;background:#1F5562}
-.redondo svg,.redondo img{width:100%;height:100%;display:block}
+.hours{background:#4FB0A6;color:#10262A}
+.hours p{margin-top:18px;font-size:19px;max-width:30em}
+.round{width:min(100%,340px);aspect-ratio:1;border-radius:50%;overflow:hidden;margin:auto;background:#1F5562}
+.round svg,.round img{width:100%;height:100%;display:block}
 
-.noche{background:#25213F;color:#F4F0FA}
-.noche p{margin-top:18px;font-size:19px;max-width:30em}
-.noche ul{list-style:none;padding:0;margin:28px 0 0}
-.noche li{padding:14px 0;border-top:1px solid #4a4470}
-.noche b{font-weight:600}
+.night{background:#25213F;color:#F4F0FA}
+.night p{margin-top:18px;font-size:19px;max-width:30em}
+.night ul{list-style:none;padding:0;margin:28px 0 0}
+.night li{padding:14px 0;border-top:1px solid #4a4470}
+.night b{font-weight:600}
 
-.pasos{padding-left:1.3em;margin:0}
-.pasos li{padding:0 0 18px 8px}
-.pasos li::marker{font-weight:600}
-.bajar p{margin:18px 0 26px}
-.bajar .nota{margin:16px 0 0}
-.prueba{margin-top:6px;padding:18px 22px;border-radius:22px;background:var(--relleno)}
+.steps{padding-left:1.3em;margin:0}
+.steps li{padding:0 0 18px 8px}
+.steps li::marker{font-weight:600}
+.download p{margin:18px 0 26px}
+.download .note{margin:16px 0 0}
+.beta-note{margin-top:6px;padding:18px 22px;border-radius:22px;background:var(--fill)}
 
-.aporte{background:light-dark(#DDD6EE,#433B66)}
-.aporte .texto>p{margin-top:18px;max-width:32em}
-.aporte .redondo{background:none;max-width:320px}
-.telas{display:grid;grid-template-columns:repeat(6,minmax(0,56px));justify-content:center;gap:8px;margin-top:22px}
-.telas svg{display:block;border-radius:50%;animation:none}
-.telas .boo-mov{animation:none!important}
-.telas button{aspect-ratio:1;padding:0;border:3px solid transparent;border-radius:50%;background:none;cursor:pointer}
-.telas [aria-pressed=true]{border-color:currentColor}
-.nombre-tela{text-align:center;margin-top:10px;font-weight:600}
-.prueba-tela{text-align:center;font-size:15px}
-.grupo{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-.grupo button{min-height:50px;padding:0 22px;border:2px solid var(--borde);border-radius:25px;background:none;cursor:pointer}
-.grupo [aria-pressed=true]{background:var(--boton);border-color:var(--boton);color:var(--sobre);font-weight:600}
-.aporte .boton{margin:24px 0 14px}
-.aporte .nota{color:inherit}
+.sheets-band{background:light-dark(#DDD6EE,#433B66)}
+.sheets-band .text>p{margin-top:18px;max-width:32em}
+.sheets-band .round{background:none;max-width:320px}
+.swatches{display:grid;grid-template-columns:repeat(6,minmax(0,56px));justify-content:center;gap:8px;margin-top:22px}
+.swatches svg{display:block;border-radius:50%;animation:none}
+.swatches .boo-anim{animation:none!important}
+.swatches button{aspect-ratio:1;padding:0;border:3px solid transparent;border-radius:50%;background:none;cursor:pointer}
+.swatches [aria-pressed=true]{border-color:currentColor}
+.sheet-name{text-align:center;margin-top:10px;font-weight:600}
+.sheet-hint{text-align:center;font-size:15px}
+.choices{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.choices button{min-height:50px;padding:0 22px;border:2px solid var(--border);border-radius:25px;background:none;cursor:pointer}
+.choices [aria-pressed=true]{background:var(--button);border-color:var(--button);color:var(--on-button);font-weight:600}
+.sheets-band .button{margin:24px 0 14px}
+.sheets-band .note{color:inherit}
 
 footer{background:#25213F;color:#F4F0FA;padding:clamp(48px,6vw,80px) max(5vw,20px) 28px}
-.pie{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:32px clamp(32px,5vw,72px);align-items:start}
-.pie .redondo{width:132px;margin:0;background:#15122A}
-.pie .marca{font-size:28px;line-height:1.2}
-.pie p{color:#B8B0C8;margin-top:8px;max-width:24em}
-.pie h3{font-size:17px;margin-bottom:6px}
-.pie div>a{display:block;padding:8px 0;color:#B8B0C8;text-decoration:none}
-.pie div>a:hover{color:#fff;text-decoration:underline;text-underline-offset:5px}
-.cierre{display:flex;flex-wrap:wrap;gap:6px 32px;justify-content:space-between;margin-top:clamp(36px,5vw,56px);padding-top:22px;border-top:1px solid #4a4470;color:#B8B0C8;font-size:15px}
-.cierre a{color:inherit;text-underline-offset:4px}
-dialog{max-width:min(400px,calc(100vw - 40px));padding:28px;border:0;border-radius:28px;background:var(--fondo);color:var(--tinta)}
+.footer-grid{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:32px clamp(32px,5vw,72px);align-items:start}
+.footer-grid .round{width:132px;margin:0;background:#15122A}
+.footer-grid .brand{font-size:28px;line-height:1.2}
+.footer-grid p{color:#B8B0C8;margin-top:8px;max-width:24em}
+.footer-grid h3{font-size:17px;margin-bottom:6px}
+.footer-grid div>a{display:block;padding:8px 0;color:#B8B0C8;text-decoration:none}
+.footer-grid div>a:hover{color:#fff;text-decoration:underline;text-underline-offset:5px}
+.legal{display:flex;flex-wrap:wrap;gap:6px 32px;justify-content:space-between;margin-top:clamp(36px,5vw,56px);padding-top:22px;border-top:1px solid #4a4470;color:#B8B0C8;font-size:15px}
+.legal a{color:inherit;text-underline-offset:4px}
+dialog{max-width:min(400px,calc(100vw - 40px));padding:28px;border:0;border-radius:28px;background:var(--background);color:var(--text)}
 dialog::backdrop{background:rgba(20,16,40,.6)}
 dialog p{margin:10px 0 22px}
 
-/* Boo vuela hacia arriba: vuelve al inicio */
-#subir{position:fixed;z-index:4;right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));width:76px;height:76px;padding:0;border:0;border-radius:50%;background:#6C60A8;box-shadow:0 6px 20px rgba(20,16,40,.28);cursor:pointer;transition:transform .3s,opacity .3s,visibility .3s}
-#subir svg{display:block;width:100%;height:100%;border-radius:50%}
-#subir:hover{transform:translateY(-4px)}
-#subir.fuera{opacity:0;visibility:hidden;transform:translateY(24px)}
-#subir.vuela{transform:translateY(-110vh);transition:transform .9s cubic-bezier(.5,0,.8,.6)}
+/* Boo flies up: back to top */
+#back-to-top{position:fixed;z-index:4;right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));width:76px;height:76px;padding:0;border:0;border-radius:50%;background:#6C60A8;box-shadow:0 6px 20px rgba(20,16,40,.28);cursor:pointer;transition:transform .3s,opacity .3s,visibility .3s}
+#back-to-top svg{display:block;width:100%;height:100%;border-radius:50%}
+#back-to-top:hover{transform:translateY(-4px)}
+#back-to-top.away{opacity:0;visibility:hidden;transform:translateY(24px)}
+#back-to-top.flying{transform:translateY(-110vh);transition:transform .9s cubic-bezier(.5,0,.8,.6)}
 
 @media(max-width:760px){
-  .dos,.tres{grid-template-columns:minmax(0,1fr)}
-  /* En el teléfono quedan pegados solo los enlaces: la primera fila se va al bajar. */
+  .columns,.screens{grid-template-columns:minmax(0,1fr)}
+  /* On phones only the links stay stuck: the first row scrolls away. */
   html{scroll-padding-top:52px}
-  #barra{flex-wrap:wrap;gap:4px 18px;padding-top:12px;padding-bottom:4px;top:-60px}
+  #bar{flex-wrap:wrap;gap:4px 18px;padding-top:12px;padding-bottom:4px;top:-60px}
   nav{display:contents}
-  .lengua{margin-left:auto}
-  #subir{width:64px;height:64px;right:14px;bottom:14px}
+  .language{margin-left:auto}
+  #back-to-top{width:64px;height:64px;right:14px;bottom:14px}
   nav button{margin-left:-6px}
-  .enlaces{order:1;flex-basis:100%;gap:28px}
-  .circulo{width:min(76vw,330px)}
-  .portada .texto>p{margin:16px 0 22px;font-size:18px}
-  .tres{gap:52px;justify-items:center}
-  .tres>div{width:min(100%,330px)}
-  .aporte .texto{order:-1}
-  .aporte .redondo{max-width:240px}
-  .pie{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-  .pie .redondo{width:108px}
-  .pie .redondo,.pie .lema{grid-column:1/-1}
+  .links{order:1;flex-basis:100%;gap:28px}
+  .circle{width:min(76vw,330px)}
+  .hero .text>p{margin:16px 0 22px;font-size:18px}
+  .screens{gap:52px;justify-items:center}
+  .screens>div{width:min(100%,330px)}
+  .sheets-band .text{order:-1}
+  .sheets-band .round{max-width:240px}
+  .footer-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .footer-grid .round{width:108px}
+  .footer-grid .round,.footer-grid .motto{grid-column:1/-1}
 }
 @media(max-width:1320px){footer{padding-bottom:112px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-/* Movimientos de Boo, sacados de diseno/Sabana.dc.html */
-@keyframes hb-tirita{0%,60%,100%{transform:translateX(0)}66%,78%,90%{transform:translateX(-1.4px)}72%,84%,96%{transform:translateX(1.4px)}}
-@keyframes hb-reojo{0%,25%,100%{transform:translate(0,0)}35%,80%{transform:translate(-1px,4px)}}
-@keyframes hb-gota{0%{transform:translateY(-3px);opacity:0}25%,70%{opacity:1}100%{transform:translateY(12px);opacity:0}}
-@keyframes hb-suena{0%,100%{transform:rotate(-3deg)}25%,75%{transform:rotate(3deg)}50%{transform:rotate(-3deg)}}
-@keyframes esc-ojos{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
-@keyframes esc-saluda{0%,40%,100%{transform:rotate(0)}10%,30%{transform:rotate(16deg)}20%{transform:rotate(-8deg)}}
-@keyframes boo-linterna{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
-@keyframes boo-parpadea{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
-@keyframes boo-asoma{0%,55%,100%{transform:translateX(0)}70%,88%{transform:translateX(22px)}}
-@keyframes boo-ruedo{0%,100%{transform:translateY(-1.6px)}50%{transform:translateY(2px)}}
-@keyframes boo-flota{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
-@keyframes boo-pasea{0%,100%{transform:translateX(14px)}46%,54%{transform:translateX(-44px)}96%{transform:translateX(14px)}}
-@keyframes boo-ladea{0%,50%,100%{transform:skewX(0)}12%,38%{transform:skewX(-7deg)}62%,88%{transform:skewX(7deg)}}
-@keyframes boo-mirada{0%,42%{transform:translateX(-5px)}52%,92%{transform:translateX(5px)}100%{transform:translateX(-5px)}}
-@keyframes boo-sospecha{0%,18%,100%{transform:rotate(0)}28%,44%{transform:rotate(-4deg)}56%,72%{transform:rotate(4deg)}82%,92%{transform:scale(1.07)}}
-@keyframes boo-vigila{0%,18%,100%{transform:translateX(0)}24%,46%{transform:translateX(-5px)}52%,74%{transform:translateX(5px)}80%{transform:translateX(0)}}
-@keyframes boo-vapor{0%{transform:translateY(5px);opacity:0}30%{opacity:.85}100%{transform:translateY(-9px);opacity:0}}
-@keyframes boo-sorbo{0.00%{transform:translateY(0.00px)}48.00%{transform:translateY(0.00px)}49.25%{transform:translateY(-0.07px)}50.50%{transform:translateY(-0.50px)}51.75%{transform:translateY(-1.45px)}53.00%{transform:translateY(-2.94px)}54.25%{transform:translateY(-4.85px)}55.50%{transform:translateY(-7.00px)}56.75%{transform:translateY(-9.15px)}58.00%{transform:translateY(-11.06px)}59.25%{transform:translateY(-12.55px)}60.50%{transform:translateY(-13.50px)}61.75%{transform:translateY(-13.93px)}63.00%{transform:translateY(-14.00px)}79.00%{transform:translateY(-14.00px)}80.25%{transform:translateY(-13.93px)}81.50%{transform:translateY(-13.50px)}82.75%{transform:translateY(-12.55px)}84.00%{transform:translateY(-11.06px)}85.25%{transform:translateY(-9.15px)}86.50%{transform:translateY(-7.00px)}87.75%{transform:translateY(-4.85px)}89.00%{transform:translateY(-2.94px)}90.25%{transform:translateY(-1.45px)}91.50%{transform:translateY(-0.50px)}92.75%{transform:translateY(-0.07px)}94.00%{transform:translateY(0.00px)}100.00%{transform:translateY(0.00px)}}
-@keyframes boo-brazo{0.00%{transform:rotate(61.88deg)}48.00%{transform:rotate(61.88deg)}49.25%{transform:rotate(61.68deg)}50.50%{transform:rotate(60.55deg)}51.75%{transform:rotate(58.20deg)}53.00%{transform:rotate(54.96deg)}54.25%{transform:rotate(51.53deg)}55.50%{transform:rotate(48.72deg)}56.75%{transform:rotate(47.26deg)}58.00%{transform:rotate(47.54deg)}59.25%{transform:rotate(49.26deg)}60.50%{transform:rotate(51.34deg)}61.75%{transform:rotate(52.57deg)}63.00%{transform:rotate(52.80deg)}79.00%{transform:rotate(52.80deg)}80.25%{transform:rotate(52.57deg)}81.50%{transform:rotate(51.34deg)}82.75%{transform:rotate(49.26deg)}84.00%{transform:rotate(47.54deg)}85.25%{transform:rotate(47.26deg)}86.50%{transform:rotate(48.72deg)}87.75%{transform:rotate(51.53deg)}89.00%{transform:rotate(54.96deg)}90.25%{transform:rotate(58.20deg)}91.50%{transform:rotate(60.55deg)}92.75%{transform:rotate(61.68deg)}94.00%{transform:rotate(61.88deg)}100.00%{transform:rotate(61.88deg)}}
-@keyframes boo-codo{0.00%{transform:rotate(81.91deg)}48.00%{transform:rotate(81.91deg)}49.25%{transform:rotate(82.37deg)}50.50%{transform:rotate(85.09deg)}51.75%{transform:rotate(90.93deg)}53.00%{transform:rotate(99.47deg)}54.25%{transform:rotate(109.62deg)}55.50%{transform:rotate(120.15deg)}56.75%{transform:rotate(129.89deg)}58.00%{transform:rotate(137.92deg)}59.25%{transform:rotate(143.67deg)}60.50%{transform:rotate(147.07deg)}61.75%{transform:rotate(148.51deg)}63.00%{transform:rotate(148.74deg)}79.00%{transform:rotate(148.74deg)}80.25%{transform:rotate(148.51deg)}81.50%{transform:rotate(147.07deg)}82.75%{transform:rotate(143.67deg)}84.00%{transform:rotate(137.92deg)}85.25%{transform:rotate(129.89deg)}86.50%{transform:rotate(120.15deg)}87.75%{transform:rotate(109.62deg)}89.00%{transform:rotate(99.47deg)}90.25%{transform:rotate(90.93deg)}91.50%{transform:rotate(85.09deg)}92.75%{transform:rotate(82.37deg)}94.00%{transform:rotate(81.91deg)}100.00%{transform:rotate(81.91deg)}}
-@keyframes boo-sorbo-vapor{0%,48%,96%,100%{opacity:1}56%,88%{opacity:0}}
-@keyframes boo-sorbo-ojos{0%,58%,88%,100%{transform:scaleY(1)}65%,78%{transform:scaleY(.25)}}
-@keyframes boo-ondea{0%,100%{transform:skewX(-5deg)}50%{transform:skewX(5deg)}}
-@keyframes boo-acecha{0%,100%{transform:translateY(2px)}50%{transform:translateY(-3.5px)}}
-@keyframes boo-mece{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
-@keyframes boo-ataca{0%,58%,100%{transform:scale(.9)}66%{transform:scale(1.13)}70%,78%,86%{transform:scale(1.1) translateX(-1.2px)}74%,82%{transform:scale(1.11) translateX(1.2px)}92%{transform:scale(.9)}}
-@keyframes boo-grita{0%,58%,100%{transform:scaleY(.3)}66%,86%{transform:scaleY(1.05)}92%{transform:scaleY(.3)}}
-@keyframes boo-manos{0%,56%,100%{transform:translateY(46px)}66%,86%{transform:translateY(0)}94%{transform:translateY(46px)}}
-@keyframes boo-brasa{0%,30%,100%{opacity:.55}66%,86%{opacity:1}}
-@keyframes boo-viento{0%,100%{transform:skewX(-5deg) scaleY(1)}35%{transform:skewX(8deg) scaleY(.96)}65%{transform:skewX(3deg) scaleY(1)}}
-@keyframes boo-cordel{0%,100%{transform:translateY(0)}35%{transform:translateY(-1px)}}
-@keyframes sube{0%,100%{transform:translateY(2.5px)}50%{transform:translateY(-2.5px)}}
-@keyframes estela{0%{transform:translateY(-8px);opacity:0}40%{opacity:.8}100%{transform:translateY(12px);opacity:0}}
-@keyframes boo-nube{0%,100%{transform:translateX(-6px)}50%{transform:translateX(26px)}}
+/* Boo’s animations, taken from diseno/Sabana.dc.html */
+@keyframes hb-shiver{0%,60%,100%{transform:translateX(0)}66%,78%,90%{transform:translateX(-1.4px)}72%,84%,96%{transform:translateX(1.4px)}}
+@keyframes hb-sideeye{0%,25%,100%{transform:translate(0,0)}35%,80%{transform:translate(-1px,4px)}}
+@keyframes hb-drop{0%{transform:translateY(-3px);opacity:0}25%,70%{opacity:1}100%{transform:translateY(12px);opacity:0}}
+@keyframes hb-ring{0%,100%{transform:rotate(-3deg)}25%,75%{transform:rotate(3deg)}50%{transform:rotate(-3deg)}}
+@keyframes sc-eyes{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
+@keyframes sc-wave{0%,40%,100%{transform:rotate(0)}10%,30%{transform:rotate(16deg)}20%{transform:rotate(-8deg)}}
+@keyframes boo-flashlight{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
+@keyframes boo-blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+@keyframes boo-peek{0%,55%,100%{transform:translateX(0)}70%,88%{transform:translateX(22px)}}
+@keyframes boo-hem{0%,100%{transform:translateY(-1.6px)}50%{transform:translateY(2px)}}
+@keyframes boo-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes boo-stroll{0%,100%{transform:translateX(14px)}46%,54%{transform:translateX(-44px)}96%{transform:translateX(14px)}}
+@keyframes boo-lean{0%,50%,100%{transform:skewX(0)}12%,38%{transform:skewX(-7deg)}62%,88%{transform:skewX(7deg)}}
+@keyframes boo-gaze{0%,42%{transform:translateX(-5px)}52%,92%{transform:translateX(5px)}100%{transform:translateX(-5px)}}
+@keyframes boo-suspect{0%,18%,100%{transform:rotate(0)}28%,44%{transform:rotate(-4deg)}56%,72%{transform:rotate(4deg)}82%,92%{transform:scale(1.07)}}
+@keyframes boo-watch{0%,18%,100%{transform:translateX(0)}24%,46%{transform:translateX(-5px)}52%,74%{transform:translateX(5px)}80%{transform:translateX(0)}}
+@keyframes boo-steam{0%{transform:translateY(5px);opacity:0}30%{opacity:.85}100%{transform:translateY(-9px);opacity:0}}
+@keyframes boo-sip{0.00%{transform:translateY(0.00px)}48.00%{transform:translateY(0.00px)}49.25%{transform:translateY(-0.07px)}50.50%{transform:translateY(-0.50px)}51.75%{transform:translateY(-1.45px)}53.00%{transform:translateY(-2.94px)}54.25%{transform:translateY(-4.85px)}55.50%{transform:translateY(-7.00px)}56.75%{transform:translateY(-9.15px)}58.00%{transform:translateY(-11.06px)}59.25%{transform:translateY(-12.55px)}60.50%{transform:translateY(-13.50px)}61.75%{transform:translateY(-13.93px)}63.00%{transform:translateY(-14.00px)}79.00%{transform:translateY(-14.00px)}80.25%{transform:translateY(-13.93px)}81.50%{transform:translateY(-13.50px)}82.75%{transform:translateY(-12.55px)}84.00%{transform:translateY(-11.06px)}85.25%{transform:translateY(-9.15px)}86.50%{transform:translateY(-7.00px)}87.75%{transform:translateY(-4.85px)}89.00%{transform:translateY(-2.94px)}90.25%{transform:translateY(-1.45px)}91.50%{transform:translateY(-0.50px)}92.75%{transform:translateY(-0.07px)}94.00%{transform:translateY(0.00px)}100.00%{transform:translateY(0.00px)}}
+@keyframes boo-arm{0.00%{transform:rotate(61.88deg)}48.00%{transform:rotate(61.88deg)}49.25%{transform:rotate(61.68deg)}50.50%{transform:rotate(60.55deg)}51.75%{transform:rotate(58.20deg)}53.00%{transform:rotate(54.96deg)}54.25%{transform:rotate(51.53deg)}55.50%{transform:rotate(48.72deg)}56.75%{transform:rotate(47.26deg)}58.00%{transform:rotate(47.54deg)}59.25%{transform:rotate(49.26deg)}60.50%{transform:rotate(51.34deg)}61.75%{transform:rotate(52.57deg)}63.00%{transform:rotate(52.80deg)}79.00%{transform:rotate(52.80deg)}80.25%{transform:rotate(52.57deg)}81.50%{transform:rotate(51.34deg)}82.75%{transform:rotate(49.26deg)}84.00%{transform:rotate(47.54deg)}85.25%{transform:rotate(47.26deg)}86.50%{transform:rotate(48.72deg)}87.75%{transform:rotate(51.53deg)}89.00%{transform:rotate(54.96deg)}90.25%{transform:rotate(58.20deg)}91.50%{transform:rotate(60.55deg)}92.75%{transform:rotate(61.68deg)}94.00%{transform:rotate(61.88deg)}100.00%{transform:rotate(61.88deg)}}
+@keyframes boo-elbow{0.00%{transform:rotate(81.91deg)}48.00%{transform:rotate(81.91deg)}49.25%{transform:rotate(82.37deg)}50.50%{transform:rotate(85.09deg)}51.75%{transform:rotate(90.93deg)}53.00%{transform:rotate(99.47deg)}54.25%{transform:rotate(109.62deg)}55.50%{transform:rotate(120.15deg)}56.75%{transform:rotate(129.89deg)}58.00%{transform:rotate(137.92deg)}59.25%{transform:rotate(143.67deg)}60.50%{transform:rotate(147.07deg)}61.75%{transform:rotate(148.51deg)}63.00%{transform:rotate(148.74deg)}79.00%{transform:rotate(148.74deg)}80.25%{transform:rotate(148.51deg)}81.50%{transform:rotate(147.07deg)}82.75%{transform:rotate(143.67deg)}84.00%{transform:rotate(137.92deg)}85.25%{transform:rotate(129.89deg)}86.50%{transform:rotate(120.15deg)}87.75%{transform:rotate(109.62deg)}89.00%{transform:rotate(99.47deg)}90.25%{transform:rotate(90.93deg)}91.50%{transform:rotate(85.09deg)}92.75%{transform:rotate(82.37deg)}94.00%{transform:rotate(81.91deg)}100.00%{transform:rotate(81.91deg)}}
+@keyframes boo-sip-steam{0%,48%,96%,100%{opacity:1}56%,88%{opacity:0}}
+@keyframes boo-sip-eyes{0%,58%,88%,100%{transform:scaleY(1)}65%,78%{transform:scaleY(.25)}}
+@keyframes boo-sway{0%,100%{transform:skewX(-5deg)}50%{transform:skewX(5deg)}}
+@keyframes boo-lurk{0%,100%{transform:translateY(2px)}50%{transform:translateY(-3.5px)}}
+@keyframes boo-rock{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+@keyframes boo-lunge{0%,58%,100%{transform:scale(.9)}66%{transform:scale(1.13)}70%,78%,86%{transform:scale(1.1) translateX(-1.2px)}74%,82%{transform:scale(1.11) translateX(1.2px)}92%{transform:scale(.9)}}
+@keyframes boo-scream{0%,58%,100%{transform:scaleY(.3)}66%,86%{transform:scaleY(1.05)}92%{transform:scaleY(.3)}}
+@keyframes boo-hands{0%,56%,100%{transform:translateY(46px)}66%,86%{transform:translateY(0)}94%{transform:translateY(46px)}}
+@keyframes boo-ember{0%,30%,100%{opacity:.55}66%,86%{opacity:1}}
+@keyframes boo-wind{0%,100%{transform:skewX(-5deg) scaleY(1)}35%{transform:skewX(8deg) scaleY(.96)}65%{transform:skewX(3deg) scaleY(1)}}
+@keyframes boo-line{0%,100%{transform:translateY(0)}35%{transform:translateY(-1px)}}
+@keyframes rise{0%,100%{transform:translateY(2.5px)}50%{transform:translateY(-2.5px)}}
+@keyframes trail{0%{transform:translateY(-8px);opacity:0}40%{opacity:.8}100%{transform:translateY(12px);opacity:0}}
+@keyframes boo-cloud{0%,100%{transform:translateX(-6px)}50%{transform:translateX(26px)}}
 </style>
 </head>
-<body style="--campo:#B4323A;--letra:#fff">
-<header id="barra">
-  <a class="marca" href="#portada"><img src="../img/icono.png" width="40" height="40" alt="">To-Boo</a>
-  <nav><div class="enlaces"><a href="#app">App</a><a href="#descargar">Descargar</a><a href="#sabanas">Sábanas</a></div>
-      <span class="lengua"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 2.6 4.2 5.6 4.2 9S15 18.400 12 21c-3-2.600-4.200-5.600-4.200-9S9 5.600 12 3z"/></svg><select id="idioma" aria-label="Idioma"><option value="es" lang="es">ES</option><option value="en" lang="en">EN</option><option value="pt" lang="pt">PT</option></select><svg class="flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg></span>
-      <button id="modo" type="button" role="switch" aria-label="Modo oscuro"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="sol"><circle cx="12" cy="12" r="4.2"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/></g><path class="luna" d="M19.5 14.2A8 8 0 0 1 9.8 4.5a8 8 0 1 0 9.7 9.7z"/></svg></button></nav>
+<body style="--backdrop:#B4323A;--ink:#fff">
+<header id="bar">
+  <a class="brand" href="#hero"><img src="../img/icono.png" width="40" height="40" alt="">To-Boo</a>
+  <nav><div class="links"><a href="#app">App</a><a href="#download">Descargar</a><a href="#sheets">Sábanas</a></div>
+      <span class="language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 2.6 4.2 5.6 4.2 9S15 18.400 12 21c-3-2.600-4.200-5.600-4.200-9S9 5.600 12 3z"/></svg><select id="language" aria-label="Idioma"><option value="es" lang="es">ES</option><option value="en" lang="en">EN</option><option value="pt" lang="pt">PT</option></select><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg></span>
+      <button id="mode" type="button" role="switch" aria-label="Modo oscuro"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/></g><path class="moon" d="M19.5 14.2A8 8 0 0 1 9.8 4.5a8 8 0 1 0 9.7 9.7z"/></svg></button></nav>
 </header>
-<div class="portada" id="portada">
-  <main class="dos">
-    <div class="texto">
+<div class="hero" id="hero">
+  <main class="columns">
+    <div class="text">
       <h1>Mientras más te atrasas, más se te acerca</h1>
       <p>To-Boo es una app de recordatorios para Android. Te dice cuándo hiciste algo por última vez, qué está por vencer y dónde guardaste cada objeto. Boo se encarga de la presión.</p>
-      <a class="boton" href="#descargar">Descargar para Android</a>
+      <a class="button" href="#download">Descargar para Android</a>
     </div>
-    <div class="juego">
-      <div class="circulo">
-        <svg class="anillo" viewBox="0 0 120 120" aria-hidden="true"><circle class="pista" cx="60" cy="60" r="58"/><circle class="avance" id="avance" cx="60" cy="60" r="58" pathLength="100"/></svg>
-        <div class="escena" id="escena"></div>
+    <div class="demo">
+      <div class="circle">
+        <svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="58"/><circle class="progress" id="progress" cx="60" cy="60" r="58" pathLength="100"/></svg>
+        <div class="scene" id="scene"></div>
       </div>
       <h3>Filtro del agua</h3>
-      <output id="estado" for="dia">7 días tarde</output>
-      <div class="dia">
-        <input type="range" id="dia" min="-20" max="14" value="7" aria-label="Días de atraso">
-        <div class="puntas"><span>Con tiempo</span><span>Muy tarde</span></div>
+      <output id="status" for="day">7 días tarde</output>
+      <div class="day">
+        <input type="range" id="day" min="-20" max="14" value="7" aria-label="Días de atraso">
+        <div class="ends"><span>Con tiempo</span><span>Muy tarde</span></div>
       </div>
-      <button class="hecho" id="hecho" type="button" data-fijo>Ya lo hice</button>
+      <button class="done" id="done" type="button" data-fixed>Ya lo hice</button>
     </div>
   </main>
 </div>
 
-<section class="banda" id="app"><div class="ancho">
+<section class="band" id="app"><div class="container">
   <h2>Tres respuestas rápidas</h2>
-  <div class="tres">
+  <div class="screens">
     <div>
-      <img class="tel" data-ver="es claro blanca" src="../img/app/hoy_es_claro_blanca.webp" width="780" height="1600" loading="lazy" alt="Pantalla Hoy, con seis pendientes ordenados por urgencia">
-      <img class="tel" data-ver="es claro flores" src="../img/app/hoy_es_claro_flores.webp" width="780" height="1600" loading="lazy" alt="Pantalla Hoy, con seis pendientes ordenados por urgencia" hidden>
-      <img class="tel" data-ver="es claro cerezas" src="../img/app/hoy_es_claro_cerezas.webp" width="780" height="1600" loading="lazy" alt="Pantalla Hoy, con seis pendientes ordenados por urgencia" hidden>
-      <img class="tel" data-ver="es claro franela" src="../img/app/hoy_es_claro_franela.webp" width="780" height="1600" loading="lazy" alt="Pantalla Hoy, con seis pendientes ordenados por urgencia" hidden>
-      <img class="tel" data-ver="es claro mezclilla" src="../img/app/hoy_es_claro_mezclilla.webp" width="780" height="1600" loading="lazy" alt="Pantalla Hoy, con seis pendientes ordenados por urgencia" hidden>
-      <img class="tel" data-ver="es claro remendada" src="../img/app/hoy_es_claro_remendada.webp" width="780" height="1600" loading="lazy" alt="Pantalla Hoy, con seis pendientes ordenados por urgencia" hidden>
-      <img class="tel" data-ver="es oscuro blanca" src="../img/app/hoy_es_oscuro_blanca.webp" width="780" height="1600" loading="lazy" alt="Pantalla Hoy, con seis pendientes ordenados por urgencia" hidden>
-      <img class="tel" data-ver="es oscuro flores" src="../img/app/hoy_es_oscuro_flores.webp" width="780" height="1600" loading="lazy" alt="Pantalla Hoy, con seis pendientes ordenados por urgencia" hidden>
-      <img class="tel" data-ver="es oscuro cerezas" src="../img/app/hoy_es_oscuro_cerezas.webp" width="780" height="1600" loading="lazy" alt="Pantalla Hoy, con seis pendientes ordenados por urgencia" hidden>
-      <img class="tel" data-ver="es oscuro franela" src="../img/app/hoy_es_oscuro_franela.webp" width="780" height="1600" loading="lazy" alt="Pantalla Hoy, con seis pendientes ordenados por urgencia" hidden>
-      <img class="tel" data-ver="es oscuro mezclilla" src="../img/app/hoy_es_oscuro_mezclilla.webp" width="780" height="1600" loading="lazy" alt="Pantalla Hoy, con seis pendientes ordenados por urgencia" hidden>
-      <img class="tel" data-ver="es oscuro remendada" src="../img/app/hoy_es_oscuro_remendada.webp" width="780" height="1600" loading="lazy" alt="Pantalla Hoy, con seis pendientes ordenados por urgencia" hidden><h3>¿Qué toca hoy?</h3><p>Lo atrasado va primero. Para marcarlo, tocas a Boo.</p></div>
+      <img class="phone" data-screen="es claro blanca" src="../img/app/hoy_es_claro_blanca.webp" width="780" height="1600" loading="lazy" alt="Pantalla Hoy, con seis pendientes ordenados por urgencia">
+      <img class="phone" data-screen="es claro flores" src="../img/app/hoy_es_claro_flores.webp" width="780" height="1600" loading="lazy" alt="Pantalla Hoy, con seis pendientes ordenados por urgencia" hidden>
+      <img class="phone" data-screen="es claro cerezas" src="../img/app/hoy_es_claro_cerezas.webp" width="780" height="1600" loading="lazy" alt="Pantalla Hoy, con seis pendientes ordenados por urgencia" hidden>
+      <img class="phone" data-screen="es claro franela" src="../img/app/hoy_es_claro_franela.webp" width="780" height="1600" loading="lazy" alt="Pantalla Hoy, con seis pendientes ordenados por urgencia" hidden>
+      <img class="phone" data-screen="es claro mezclilla" src="../img/app/hoy_es_claro_mezclilla.webp" width="780" height="1600" loading="lazy" alt="Pantalla Hoy, con seis pendientes ordenados por urgencia" hidden>
+      <img class="phone" data-screen="es claro remendada" src="../img/app/hoy_es_claro_remendada.webp" width="780" height="1600" loading="lazy" alt="Pantalla Hoy, con seis pendientes ordenados por urgencia" hidden>
+      <img class="phone" data-screen="es oscuro blanca" src="../img/app/hoy_es_oscuro_blanca.webp" width="780" height="1600" loading="lazy" alt="Pantalla Hoy, con seis pendientes ordenados por urgencia" hidden>
+      <img class="phone" data-screen="es oscuro flores" src="../img/app/hoy_es_oscuro_flores.webp" width="780" height="1600" loading="lazy" alt="Pantalla Hoy, con seis pendientes ordenados por urgencia" hidden>
+      <img class="phone" data-screen="es oscuro cerezas" src="../img/app/hoy_es_oscuro_cerezas.webp" width="780" height="1600" loading="lazy" alt="Pantalla Hoy, con seis pendientes ordenados por urgencia" hidden>
+      <img class="phone" data-screen="es oscuro franela" src="../img/app/hoy_es_oscuro_franela.webp" width="780" height="1600" loading="lazy" alt="Pantalla Hoy, con seis pendientes ordenados por urgencia" hidden>
+      <img class="phone" data-screen="es oscuro mezclilla" src="../img/app/hoy_es_oscuro_mezclilla.webp" width="780" height="1600" loading="lazy" alt="Pantalla Hoy, con seis pendientes ordenados por urgencia" hidden>
+      <img class="phone" data-screen="es oscuro remendada" src="../img/app/hoy_es_oscuro_remendada.webp" width="780" height="1600" loading="lazy" alt="Pantalla Hoy, con seis pendientes ordenados por urgencia" hidden><h3>¿Qué toca hoy?</h3><p>Lo atrasado va primero. Para marcarlo, tocas a Boo.</p></div>
     <div>
-      <img class="tel" data-ver="es claro blanca" src="../img/app/todo_es_claro_blanca.webp" width="780" height="1600" loading="lazy" alt="Pantalla ToDo, con la lista completa por plazo">
-      <img class="tel" data-ver="es claro flores" src="../img/app/todo_es_claro_flores.webp" width="780" height="1600" loading="lazy" alt="Pantalla ToDo, con la lista completa por plazo" hidden>
-      <img class="tel" data-ver="es claro cerezas" src="../img/app/todo_es_claro_cerezas.webp" width="780" height="1600" loading="lazy" alt="Pantalla ToDo, con la lista completa por plazo" hidden>
-      <img class="tel" data-ver="es claro franela" src="../img/app/todo_es_claro_franela.webp" width="780" height="1600" loading="lazy" alt="Pantalla ToDo, con la lista completa por plazo" hidden>
-      <img class="tel" data-ver="es claro mezclilla" src="../img/app/todo_es_claro_mezclilla.webp" width="780" height="1600" loading="lazy" alt="Pantalla ToDo, con la lista completa por plazo" hidden>
-      <img class="tel" data-ver="es claro remendada" src="../img/app/todo_es_claro_remendada.webp" width="780" height="1600" loading="lazy" alt="Pantalla ToDo, con la lista completa por plazo" hidden>
-      <img class="tel" data-ver="es oscuro blanca" src="../img/app/todo_es_oscuro_blanca.webp" width="780" height="1600" loading="lazy" alt="Pantalla ToDo, con la lista completa por plazo" hidden>
-      <img class="tel" data-ver="es oscuro flores" src="../img/app/todo_es_oscuro_flores.webp" width="780" height="1600" loading="lazy" alt="Pantalla ToDo, con la lista completa por plazo" hidden>
-      <img class="tel" data-ver="es oscuro cerezas" src="../img/app/todo_es_oscuro_cerezas.webp" width="780" height="1600" loading="lazy" alt="Pantalla ToDo, con la lista completa por plazo" hidden>
-      <img class="tel" data-ver="es oscuro franela" src="../img/app/todo_es_oscuro_franela.webp" width="780" height="1600" loading="lazy" alt="Pantalla ToDo, con la lista completa por plazo" hidden>
-      <img class="tel" data-ver="es oscuro mezclilla" src="../img/app/todo_es_oscuro_mezclilla.webp" width="780" height="1600" loading="lazy" alt="Pantalla ToDo, con la lista completa por plazo" hidden>
-      <img class="tel" data-ver="es oscuro remendada" src="../img/app/todo_es_oscuro_remendada.webp" width="780" height="1600" loading="lazy" alt="Pantalla ToDo, con la lista completa por plazo" hidden><h3>¿Cuándo fue la última vez?</h3><p>El aceite, el filtro, la licencia. Cada uno con su plazo y su historial.</p></div>
+      <img class="phone" data-screen="es claro blanca" src="../img/app/todo_es_claro_blanca.webp" width="780" height="1600" loading="lazy" alt="Pantalla ToDo, con la lista completa por plazo">
+      <img class="phone" data-screen="es claro flores" src="../img/app/todo_es_claro_flores.webp" width="780" height="1600" loading="lazy" alt="Pantalla ToDo, con la lista completa por plazo" hidden>
+      <img class="phone" data-screen="es claro cerezas" src="../img/app/todo_es_claro_cerezas.webp" width="780" height="1600" loading="lazy" alt="Pantalla ToDo, con la lista completa por plazo" hidden>
+      <img class="phone" data-screen="es claro franela" src="../img/app/todo_es_claro_franela.webp" width="780" height="1600" loading="lazy" alt="Pantalla ToDo, con la lista completa por plazo" hidden>
+      <img class="phone" data-screen="es claro mezclilla" src="../img/app/todo_es_claro_mezclilla.webp" width="780" height="1600" loading="lazy" alt="Pantalla ToDo, con la lista completa por plazo" hidden>
+      <img class="phone" data-screen="es claro remendada" src="../img/app/todo_es_claro_remendada.webp" width="780" height="1600" loading="lazy" alt="Pantalla ToDo, con la lista completa por plazo" hidden>
+      <img class="phone" data-screen="es oscuro blanca" src="../img/app/todo_es_oscuro_blanca.webp" width="780" height="1600" loading="lazy" alt="Pantalla ToDo, con la lista completa por plazo" hidden>
+      <img class="phone" data-screen="es oscuro flores" src="../img/app/todo_es_oscuro_flores.webp" width="780" height="1600" loading="lazy" alt="Pantalla ToDo, con la lista completa por plazo" hidden>
+      <img class="phone" data-screen="es oscuro cerezas" src="../img/app/todo_es_oscuro_cerezas.webp" width="780" height="1600" loading="lazy" alt="Pantalla ToDo, con la lista completa por plazo" hidden>
+      <img class="phone" data-screen="es oscuro franela" src="../img/app/todo_es_oscuro_franela.webp" width="780" height="1600" loading="lazy" alt="Pantalla ToDo, con la lista completa por plazo" hidden>
+      <img class="phone" data-screen="es oscuro mezclilla" src="../img/app/todo_es_oscuro_mezclilla.webp" width="780" height="1600" loading="lazy" alt="Pantalla ToDo, con la lista completa por plazo" hidden>
+      <img class="phone" data-screen="es oscuro remendada" src="../img/app/todo_es_oscuro_remendada.webp" width="780" height="1600" loading="lazy" alt="Pantalla ToDo, con la lista completa por plazo" hidden><h3>¿Cuándo fue la última vez?</h3><p>El aceite, el filtro, la licencia. Cada uno con su plazo y su historial.</p></div>
     <div>
-      <img class="tel" data-ver="es claro blanca" src="../img/app/baul_es_claro_blanca.webp" width="780" height="1600" loading="lazy" alt="Pantalla Baúl, con objetos y el lugar donde están">
-      <img class="tel" data-ver="es claro flores" src="../img/app/baul_es_claro_flores.webp" width="780" height="1600" loading="lazy" alt="Pantalla Baúl, con objetos y el lugar donde están" hidden>
-      <img class="tel" data-ver="es claro cerezas" src="../img/app/baul_es_claro_cerezas.webp" width="780" height="1600" loading="lazy" alt="Pantalla Baúl, con objetos y el lugar donde están" hidden>
-      <img class="tel" data-ver="es claro franela" src="../img/app/baul_es_claro_franela.webp" width="780" height="1600" loading="lazy" alt="Pantalla Baúl, con objetos y el lugar donde están" hidden>
-      <img class="tel" data-ver="es claro mezclilla" src="../img/app/baul_es_claro_mezclilla.webp" width="780" height="1600" loading="lazy" alt="Pantalla Baúl, con objetos y el lugar donde están" hidden>
-      <img class="tel" data-ver="es claro remendada" src="../img/app/baul_es_claro_remendada.webp" width="780" height="1600" loading="lazy" alt="Pantalla Baúl, con objetos y el lugar donde están" hidden>
-      <img class="tel" data-ver="es oscuro blanca" src="../img/app/baul_es_oscuro_blanca.webp" width="780" height="1600" loading="lazy" alt="Pantalla Baúl, con objetos y el lugar donde están" hidden>
-      <img class="tel" data-ver="es oscuro flores" src="../img/app/baul_es_oscuro_flores.webp" width="780" height="1600" loading="lazy" alt="Pantalla Baúl, con objetos y el lugar donde están" hidden>
-      <img class="tel" data-ver="es oscuro cerezas" src="../img/app/baul_es_oscuro_cerezas.webp" width="780" height="1600" loading="lazy" alt="Pantalla Baúl, con objetos y el lugar donde están" hidden>
-      <img class="tel" data-ver="es oscuro franela" src="../img/app/baul_es_oscuro_franela.webp" width="780" height="1600" loading="lazy" alt="Pantalla Baúl, con objetos y el lugar donde están" hidden>
-      <img class="tel" data-ver="es oscuro mezclilla" src="../img/app/baul_es_oscuro_mezclilla.webp" width="780" height="1600" loading="lazy" alt="Pantalla Baúl, con objetos y el lugar donde están" hidden>
-      <img class="tel" data-ver="es oscuro remendada" src="../img/app/baul_es_oscuro_remendada.webp" width="780" height="1600" loading="lazy" alt="Pantalla Baúl, con objetos y el lugar donde están" hidden><h3>¿Dónde lo dejé?</h3><p>Anotas el lugar y, si quieres, agregas una foto. Si no, Boo cuida la caja.</p></div>
+      <img class="phone" data-screen="es claro blanca" src="../img/app/baul_es_claro_blanca.webp" width="780" height="1600" loading="lazy" alt="Pantalla Baúl, con objetos y el lugar donde están">
+      <img class="phone" data-screen="es claro flores" src="../img/app/baul_es_claro_flores.webp" width="780" height="1600" loading="lazy" alt="Pantalla Baúl, con objetos y el lugar donde están" hidden>
+      <img class="phone" data-screen="es claro cerezas" src="../img/app/baul_es_claro_cerezas.webp" width="780" height="1600" loading="lazy" alt="Pantalla Baúl, con objetos y el lugar donde están" hidden>
+      <img class="phone" data-screen="es claro franela" src="../img/app/baul_es_claro_franela.webp" width="780" height="1600" loading="lazy" alt="Pantalla Baúl, con objetos y el lugar donde están" hidden>
+      <img class="phone" data-screen="es claro mezclilla" src="../img/app/baul_es_claro_mezclilla.webp" width="780" height="1600" loading="lazy" alt="Pantalla Baúl, con objetos y el lugar donde están" hidden>
+      <img class="phone" data-screen="es claro remendada" src="../img/app/baul_es_claro_remendada.webp" width="780" height="1600" loading="lazy" alt="Pantalla Baúl, con objetos y el lugar donde están" hidden>
+      <img class="phone" data-screen="es oscuro blanca" src="../img/app/baul_es_oscuro_blanca.webp" width="780" height="1600" loading="lazy" alt="Pantalla Baúl, con objetos y el lugar donde están" hidden>
+      <img class="phone" data-screen="es oscuro flores" src="../img/app/baul_es_oscuro_flores.webp" width="780" height="1600" loading="lazy" alt="Pantalla Baúl, con objetos y el lugar donde están" hidden>
+      <img class="phone" data-screen="es oscuro cerezas" src="../img/app/baul_es_oscuro_cerezas.webp" width="780" height="1600" loading="lazy" alt="Pantalla Baúl, con objetos y el lugar donde están" hidden>
+      <img class="phone" data-screen="es oscuro franela" src="../img/app/baul_es_oscuro_franela.webp" width="780" height="1600" loading="lazy" alt="Pantalla Baúl, con objetos y el lugar donde están" hidden>
+      <img class="phone" data-screen="es oscuro mezclilla" src="../img/app/baul_es_oscuro_mezclilla.webp" width="780" height="1600" loading="lazy" alt="Pantalla Baúl, con objetos y el lugar donde están" hidden>
+      <img class="phone" data-screen="es oscuro remendada" src="../img/app/baul_es_oscuro_remendada.webp" width="780" height="1600" loading="lazy" alt="Pantalla Baúl, con objetos y el lugar donde están" hidden><h3>¿Dónde lo dejé?</h3><p>Anotas el lugar y, si quieres, agregas una foto. Si no, Boo cuida la caja.</p></div>
   </div>
 </div></section>
 
-<section class="banda horas"><div class="ancho dos">
+<section class="band hours"><div class="container columns">
   <div><h2>Si es por horas, trae reloj</h2><p>La comida del gato a las 8, a las 16 y a las 21. Boo avisa a la hora y lo marcas desde la notificación, sin abrir la app.</p></div>
-  <div class="redondo" id="reloj" style="background:#8FD3C9"></div>
+  <div class="round" id="clock" style="background:#8FD3C9"></div>
 </div></section>
 
-<section class="banda noche"><div class="ancho dos">
-  <div class="redondo" id="cerradura" role="img" aria-label="Boo mira por el ojo de una cerradura"></div>
+<section class="band night"><div class="container columns">
+  <div class="round" id="keyhole" role="img" aria-label="Boo mira por el ojo de una cerradura"></div>
   <div><h2>Lo tuyo no sale de tu teléfono</h2><p>To-Boo ni siquiera pide permiso para usar internet.</p>
     <ul>
       <li><b>Todo queda ahí.</b> Tus registros, objetos y fotos se guardan en tu teléfono.</li>
@@ -305,22 +305,22 @@ dialog p{margin:10px 0 22px}
     </ul></div>
 </div></section>
 
-<section class="banda" id="descargar"><div class="ancho dos bajar">
+<section class="band" id="download"><div class="container columns download">
   <div><h2>Instálala en tu Android</h2>
     <p>Es gratis y sin anuncios. La instalas y empiezas. En español, inglés y portugués.</p>
-    <a class="boton" id="bajar" data-goatcounter-click="descargar" href="#descargar">Descargar To-Boo</a>
-    <p class="nota">Versión 0.1.0 · 61 MB · Android 7 o posterior</p></div>
-  <div><ol class="pasos">
+    <a class="button" id="download-button" data-goatcounter-click="descargar" href="#download">Descargar To-Boo</a>
+    <p class="note">Versión 0.1.0 · 61 MB · Android 7 o posterior</p></div>
+  <div><ol class="steps">
       <li>Descarga el archivo y ábrelo.</li>
       <li>Android te pedirá permiso para instalar desde el navegador. Después lo puedes apagar.</li>
       <li>Toca Instalar. Boo se presenta solo.</li>
     </ol>
-    <p class="prueba">Todavía está en prueba. No la dejes como único recordatorio de algo importante.</p></div>
+    <p class="beta-note">Todavía está en prueba. No la dejes como único recordatorio de algo importante.</p></div>
 </div></section>
 
-<section class="banda aporte" id="sabanas"><div class="ancho dos">
-  <div><div class="redondo" id="tela"></div>
-    <div class="telas" id="telas" role="group" aria-label="Sábana de Boo">
+<section class="band sheets-band" id="sheets"><div class="container columns">
+  <div><div class="round" id="sheet-preview"></div>
+    <div class="swatches" id="swatches" role="group" aria-label="Sábana de Boo">
       <button type="button" aria-pressed="true" aria-label="Blanca"></button>
       <button type="button" aria-pressed="false" aria-label="Flores"></button>
       <button type="button" aria-pressed="false" aria-label="Cerezas"></button>
@@ -328,53 +328,53 @@ dialog p{margin:10px 0 22px}
       <button type="button" aria-pressed="false" aria-label="Mezclilla"></button>
       <button type="button" aria-pressed="false" aria-label="Remendada"></button>
     </div>
-    <p class="nombre-tela" id="nombre-tela" aria-live="polite" data-fijo>Blanca</p>
-    <p class="prueba-tela">Elige una: Boo se la pone en toda la página.</p></div>
-  <div class="texto"><h2>Cámbiale la sábana a Boo</h2>
+    <p class="sheet-name" id="sheet-name" aria-live="polite" data-fixed>Blanca</p>
+    <p class="sheet-hint">Elige una: Boo se la pone en toda la página.</p></div>
+  <div class="text"><h2>Cámbiale la sábana a Boo</h2>
     <p>La app trae seis, todas gratis. La eliges en Ajustes y Boo la lleva puesta en todas las pantallas.</p></div>
-  <!-- Aportes, apagados por ahora: quitar hidden aquí y en privacidad.html, y llenar ENLACES. -->
-  <div class="texto" data-aportes hidden><h2>Regálale una sábana a Boo</h2>
+  <!-- Contributions, off for now: remove hidden here and in privacidad.html, and fill in LINKS. -->
+  <div class="text" data-contributions hidden><h2>Regálale una sábana a Boo</h2>
     <p>To-Boo es gratis y sin anuncios. Si te sirvió, puedes aportar lo que quieras. No desbloquea nada: las sábanas ya vienen todas en la app.</p>
-    <div class="grupo" id="moneda" role="group" aria-label="Moneda"></div>
-    <div class="grupo" id="montos" role="group" aria-label="Monto"></div>
-    <a class="boton" id="aportar-boton" href="#sabanas" data-fijo>Aportar</a>
-    <p class="nota" id="donde"></p></div>
+    <div class="choices" id="currency" role="group" aria-label="Moneda"></div>
+    <div class="choices" id="amounts" role="group" aria-label="Monto"></div>
+    <a class="button" id="contribute-button" href="#sheets" data-fixed>Aportar</a>
+    <p class="note" id="payment-note"></p></div>
 </div></section>
 
-<footer><div class="ancho">
-  <div class="pie">
-    <div class="redondo" id="pie-boo"></div>
-    <div class="lema"><span class="marca">To-Boo</span><p>Llegaste hasta el final. Boo también, pero viene más atrás.</p></div>
-    <div><h3>App</h3><a href="#app">Cómo es</a><a href="#descargar">Descargar</a><a href="#sabanas">Sábanas</a></div>
+<footer><div class="container">
+  <div class="footer-grid">
+    <div class="round" id="footer-boo"></div>
+    <div class="motto"><span class="brand">To-Boo</span><p>Llegaste hasta el final. Boo también, pero viene más atrás.</p></div>
+    <div><h3>App</h3><a href="#app">Cómo es</a><a href="#download">Descargar</a><a href="#sheets">Sábanas</a></div>
     <div><h3>Contacto</h3><a href="mailto:clepe.dev@gmail.com?subject=To-Boo">Escribir un correo</a><a href="mailto:clepe.dev@gmail.com?subject=Problema%20con%20To-Boo">Contar un problema</a><a href="mailto:clepe.dev@gmail.com?subject=Idea%20para%20To-Boo">Proponer una idea</a></div>
   </div>
-  <div class="cierre"><span>© 2026 Lepe Dev. Todos los derechos reservados.</span><a href="../privacidad.html#es">Privacidad y términos</a><span>Esta página no usa cookies</span></div>
+  <div class="legal"><span>© 2026 Lepe Dev. Todos los derechos reservados.</span><a href="../privacidad.html#es">Privacidad y términos</a><span>Esta página no usa cookies</span></div>
 </div></footer>
 
 
-<button id="subir" class="fuera" type="button" aria-label="Volver al inicio"></button>
+<button id="back-to-top" class="away" type="button" aria-label="Volver al inicio"></button>
 
-<dialog id="ejemplo" aria-labelledby="ej-t"><h3 id="ej-t">Este botón es de ejemplo</h3><p>La página todavía no está publicada, así que aquí no se descarga ni se cobra nada.</p><form method="dialog"><button class="boton">Entendido</button></form></dialog>
+<dialog id="sample" aria-labelledby="sample-title"><h3 id="sample-title">Este botón es de ejemplo</h3><p>La página todavía no está publicada, así que aquí no se descarga ni se cobra nada.</p><form method="dialog"><button class="button">Entendido</button></form></dialog>
 
 <script>
-// Dibujos de Boo, sacados de diseno/Sabana.dc.html
+// Boo drawings, taken from diseno/Sabana.dc.html
 const BOOS = {
-  lejos: `<g fill="#EAD9A6"><circle cx="32" cy="34" r="1.600"></circle><circle cx="58" cy="20" r="1.200"></circle><circle cx="84" cy="36" r="1.800"></circle><circle cx="47" cy="50" r="1"></circle><circle cx="96" cy="58" r="1.200"></circle><circle cx="20" cy="62" r="1.200"></circle></g><path d="M-4 104q64-14 128 0v20H-4z" fill="#15122A"></path><g class="boo-mov" style="animation: boo-pasea 16s ease-in-out infinite"><g class="boo-mov" style="animation: boo-flota 2.6s ease-in-out infinite"><g transform="translate(50 62) scale(.42)"><g class="boo-mov" style="transform-origin: 60px 100px; animation: boo-ladea 16s ease-in-out infinite"><path d="M60 26c-15 0-22 10-23 25c-1 18-6 34-9 50h64c-3-16-8-32-9-50c-1-15-8-25-23-25z" fill="#F3F0F7"></path><g stroke="#CFC8DB" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M46 62q-2 20-6 36M75 60q2 20 5 38M61 74q0 12-1 24"></path></g><ellipse class="boo-mov" style="animation: boo-ruedo 1.6s ease-in-out infinite -0.00s" cx="34" cy="100.5" rx="6.4" ry="4.6" fill="#F3F0F7"></ellipse><ellipse class="boo-mov" style="animation: boo-ruedo 1.6s ease-in-out infinite -0.40s" cx="44.5" cy="100.5" rx="6.4" ry="4.6" fill="#F3F0F7"></ellipse><ellipse class="boo-mov" style="animation: boo-ruedo 1.6s ease-in-out infinite -0.80s" cx="55" cy="100.5" rx="6.4" ry="4.6" fill="#F3F0F7"></ellipse><ellipse class="boo-mov" style="animation: boo-ruedo 1.6s ease-in-out infinite -1.20s" cx="65" cy="100.5" rx="6.4" ry="4.6" fill="#F3F0F7"></ellipse><ellipse class="boo-mov" style="animation: boo-ruedo 1.6s ease-in-out infinite -1.60s" cx="75.5" cy="100.5" rx="6.4" ry="4.6" fill="#F3F0F7"></ellipse><ellipse class="boo-mov" style="animation: boo-ruedo 1.6s ease-in-out infinite -2.00s" cx="86" cy="100.5" rx="6.4" ry="4.6" fill="#F3F0F7"></ellipse><g fill="#1C1830" class="boo-mov" style="animation: boo-mirada 16s ease-in-out infinite"><ellipse cx="53" cy="50" rx="3.2" ry="5.2"></ellipse><ellipse cx="67" cy="50" rx="3.2" ry="5.2"></ellipse></g></g></g></g></g>`,
-  asoma: `<path d="M-4 104q64-14 128 0v20H-4z" fill="#15122A"></path><g class="boo-mov" style="animation: boo-asoma 6s ease-in-out infinite"><g class="boo-mov" style="animation: boo-flota 2.6s ease-in-out infinite"><g transform="translate(35 12) rotate(-9 60 100)"><path d="M60 26c-15 0-22 10-23 25c-1 18-6 34-9 50h64c-3-16-8-32-9-50c-1-15-8-25-23-25z" fill="#F3F0F7"></path><g class="boo-mov" style="transform-origin: 60px 62px; animation: boo-ondea 3.2s ease-in-out infinite" stroke="#CFC8DB" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M46 62q-2 20-6 36M75 60q2 20 5 38M61 74q0 12-1 24"></path></g><ellipse class="boo-mov" style="animation: boo-ruedo 1.6s ease-in-out infinite -0.00s" cx="34" cy="100.5" rx="6.4" ry="4.6" fill="#F3F0F7"></ellipse><ellipse class="boo-mov" style="animation: boo-ruedo 1.6s ease-in-out infinite -0.40s" cx="44.5" cy="100.5" rx="6.4" ry="4.6" fill="#F3F0F7"></ellipse><ellipse class="boo-mov" style="animation: boo-ruedo 1.6s ease-in-out infinite -0.80s" cx="55" cy="100.5" rx="6.4" ry="4.6" fill="#F3F0F7"></ellipse><ellipse class="boo-mov" style="animation: boo-ruedo 1.6s ease-in-out infinite -1.20s" cx="65" cy="100.5" rx="6.4" ry="4.6" fill="#F3F0F7"></ellipse><ellipse class="boo-mov" style="animation: boo-ruedo 1.6s ease-in-out infinite -1.60s" cx="75.5" cy="100.5" rx="6.4" ry="4.6" fill="#F3F0F7"></ellipse><ellipse class="boo-mov" style="animation: boo-ruedo 1.6s ease-in-out infinite -2.00s" cx="86" cy="100.5" rx="6.4" ry="4.6" fill="#F3F0F7"></ellipse><g fill="#1C1830" class="boo-mov" style="transform-origin: 60px 50px; animation: boo-parpadea 5.5s linear infinite"><ellipse cx="53" cy="50" rx="3.2" ry="5.2"></ellipse><ellipse cx="67" cy="50" rx="3.2" ry="5.2"></ellipse></g></g></g></g>`,
-  espera: `<path d="M-4 104q64-14 128 0v20H-4z" fill="#15122A"></path><g transform="translate(0 5)"><g class="boo-mov" style="transform-origin: 60px 100px; animation: boo-sospecha 7s ease-in-out infinite"><path d="M60 26c-15 0-22 10-23 25c-1 18-6 34-9 50h64c-3-16-8-32-9-50c-1-15-8-25-23-25z" fill="#F3F0F7"></path><g stroke="#CFC8DB" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M46 62q-2 20-6 36M75 60q2 20 5 38M61 74q0 12-1 24"></path></g><ellipse class="boo-mov" style="animation: boo-ruedo 1.6s ease-in-out infinite -0.00s" cx="34" cy="100.5" rx="6.4" ry="4.6" fill="#F3F0F7"></ellipse><ellipse class="boo-mov" style="animation: boo-ruedo 1.6s ease-in-out infinite -0.40s" cx="44.5" cy="100.5" rx="6.4" ry="4.6" fill="#F3F0F7"></ellipse><ellipse class="boo-mov" style="animation: boo-ruedo 1.6s ease-in-out infinite -0.80s" cx="55" cy="100.5" rx="6.4" ry="4.6" fill="#F3F0F7"></ellipse><ellipse class="boo-mov" style="animation: boo-ruedo 1.6s ease-in-out infinite -1.20s" cx="65" cy="100.5" rx="6.4" ry="4.6" fill="#F3F0F7"></ellipse><ellipse class="boo-mov" style="animation: boo-ruedo 1.6s ease-in-out infinite -1.60s" cx="75.5" cy="100.5" rx="6.4" ry="4.6" fill="#F3F0F7"></ellipse><ellipse class="boo-mov" style="animation: boo-ruedo 1.6s ease-in-out infinite -2.00s" cx="86" cy="100.5" rx="6.4" ry="4.6" fill="#F3F0F7"></ellipse><g fill="#1C1830" class="boo-mov" style="animation: boo-vigila 7s ease-in-out infinite"><ellipse cx="53" cy="50" rx="3.2" ry="5.2"></ellipse><ellipse cx="67" cy="50" rx="3.2" ry="5.2"></ellipse></g><path d="M44 41H76V48.800L60 49.800L44 47.600Z" fill="#F3F0F7"></path><path d="M48 47.800l10 1.200M73 46.200l-11 .4" stroke="#CFC8DB" stroke-width="1.800" stroke-linecap="round" fill="none"></path></g></g>`,
-  sentado: `<path d="M-4 104q64-14 128 0v20H-4z" fill="#15122A"></path><g stroke="#E2C48F" stroke-linecap="round" fill="none"><path d="M80 34v56M99 32v78" stroke-width="5"></path><path d="M80 38h19M80 51h19M80 64h19" stroke-width="5"></path><path d="M46 89h53M50 89v20M84 89v16" stroke-width="5"></path></g><path d="M62 22c-14 0-20 10-21 23c-1 12-4 20-8 30c-6 2-10 9-10 31q6 4 11 0q6 4 12 0l3-18h33c3 0 5-2 5-7c0-13-4-21-5-36c-1-14-6-23-20-23z" fill="#F3F0F7"></path><g stroke="#CFC8DB" stroke-width="2.400" stroke-linecap="round" fill="none"><path d="M46 62q-3 14-8 24"></path></g><g fill="#1C1830" class="boo-mov" style="transform-origin: 62px 45px; animation: boo-sorbo-ojos 8s ease-in-out infinite"><path d="M50.500 43h8a4 4.600 0 0 1-8 0zM65.500 43h8a4 4.600 0 0 1-8 0z"></path></g><g class="boo-mov" style="animation: boo-sorbo 8s linear infinite"><g class="boo-mov" style="animation: boo-sorbo-vapor 8s ease-in-out infinite"><path class="boo-mov" style="animation: boo-vapor 2.8s ease-out infinite 0s" d="M57.5 65q-2.400-2.400 0-4.800t0-4.800" stroke="#B5ACC9" stroke-width="1.800" stroke-linecap="round" fill="none"></path><path class="boo-mov" style="animation: boo-vapor 2.8s ease-out infinite -1.4s" d="M64 65q-2.400-2.400 0-4.800t0-4.800" stroke="#B5ACC9" stroke-width="1.800" stroke-linecap="round" fill="none"></path></g><path d="M69 71.500q5.500 0 5.500 4t-5.500 4" stroke="#1C1830" stroke-width="2.800" fill="none"></path><path d="M53 68h16v11a4.500 4.500 0 0 1-4.500 4.500h-7a4.500 4.500 0 0 1-4.500-4.500z" fill="#1C1830"></path></g><g transform="translate(77 57)"><g class="boo-mov" style="transform-origin: 0px 0px; transform: rotate(61.88deg); animation: boo-brazo 8s linear infinite"><path d="M0 0H12.500" stroke="#CFC8DB" stroke-width="12.4" stroke-linecap="round" fill="none"></path><g transform="translate(12.500 0)"><g class="boo-mov" style="transform-origin: 0px 0px; transform: rotate(81.91deg); animation: boo-codo 8s linear infinite"><path d="M0 0H13.500" stroke="#CFC8DB" stroke-width="12.4" stroke-linecap="round" fill="none"></path></g></g></g></g><circle cx="75.500" cy="57" r="6.200" fill="#F3F0F7"></circle><g transform="translate(77 57)"><g class="boo-mov" style="transform-origin: 0px 0px; transform: rotate(61.88deg); animation: boo-brazo 8s linear infinite"><path d="M0 0H12.500" stroke="#F3F0F7" stroke-width="10" stroke-linecap="round" fill="none"></path><g transform="translate(12.500 0)"><g class="boo-mov" style="transform-origin: 0px 0px; transform: rotate(81.91deg); animation: boo-codo 8s linear infinite"><path d="M0 0H13.500" stroke="#F3F0F7" stroke-width="10" stroke-linecap="round" fill="none"></path></g></g></g></g>`,
-  encima: `<circle cx="60" cy="60" r="62" fill="#4E0F1C"></circle><circle cx="60" cy="56" r="44" fill="#A3243A" opacity=".55"></circle><g class="boo-mov" style="animation: boo-acecha 2.6s ease-in-out infinite"><g class="boo-mov" style="transform-origin: 60px 110px; animation: boo-mece 5.2s ease-in-out infinite"><g class="boo-mov" style="transform-origin: 60px 110px; animation: boo-ataca 7s ease-in-out infinite"><path d="M60 14c-27 0-35 21-37 48c-1 24-6 46-12 64h98c-6-18-11-40-12-64c-2-27-10-48-37-48z" fill="#F3F0F7"></path><g stroke="#CFC8DB" stroke-width="2.600" stroke-linecap="round" fill="none"><path class="boo-mov" style="transform-origin: 60px 40px; animation: boo-ondea 3.2s ease-in-out infinite" d="M33 40q-3 12-3 24M87 40q3 12 3 24"></path><path d="M60 18v10M48 21q-3 5-4 9M72 21q3 5 4 9"></path></g><path d="M36 50q3-10 12-9q9 2 8 12q-1 10-10 10q-10 0-10-13zM84 50q-3-10-12-9q-9 2-8 12q1 10 10 10q10 0 10-13z" fill="#1C1830"></path><g fill="#E8745A" class="boo-mov" style="animation: boo-brasa 7s ease-in-out infinite"><circle cx="47" cy="53" r="2.600"></circle><circle cx="73" cy="53" r="2.600"></circle></g><g class="boo-mov" style="transform-origin: 60px 72px; animation: boo-grita 7s ease-in-out infinite"><path d="M44 74q4-4 8-2l4-2 4 3 5-3 4 3q5-1 7 2q5 16-3 27q-6 7-13 7t-13-7q-8-11-3-28z" fill="#1C1830"></path><path d="M52 72v9M60 73v13M69 73v7" stroke="#F3F0F7" stroke-width="1.800" stroke-linecap="round" fill="none"></path></g></g></g></g><g class="boo-mov" style="animation: boo-acecha 2.6s ease-in-out infinite -1s"><g class="boo-mov" style="transform-origin: 0px 120px; animation: boo-manos 7s ease-in-out infinite"><path d="M-4 136V96C-3 78 2 62 6 50c1.500-4 6-3 6 1l0 11 4-17c1-4 6-3.500 6 .5l-1 16 6-13c2-4 7-2 6 2c-4 14-7 34-8 84z" fill="#F3F0F7" stroke="#CFC8DB" stroke-width="2"></path></g><g transform="translate(120 0) scale(-1 1)"><g class="boo-mov" style="transform-origin: 0px 120px; animation: boo-manos 7s ease-in-out infinite"><path d="M-4 136V96C-3 78 2 62 6 50c1.500-4 6-3 6 1l0 11 4-17c1-4 6-3.500 6 .5l-1 16 6-13c2-4 7-2 6 2c-4 14-7 34-8 84z" fill="#F3F0F7" stroke="#CFC8DB" stroke-width="2"></path></g></g></g>`,
-  tendida: `<circle cx="95" cy="22" r="11" fill="#F7E7BC"></circle><g fill="#E6EEF3" class="boo-mov" style="animation: boo-nube 18s ease-in-out infinite"><ellipse cx="24" cy="20" rx="13" ry="4.500"></ellipse><ellipse cx="31" cy="16.500" rx="8" ry="4.500"></ellipse></g><path d="M-4 108q64-8 128 0v16H-4z" fill="#8FA9BC"></path><path d="M9 26v86M113 24v88" stroke="#6F6A85" stroke-width="3.600" stroke-linecap="round"></path><g class="boo-mov" style="transform-origin: 60px 30px; animation: boo-cordel 4.6s ease-in-out infinite"><path d="M9 32Q60 44 113 30" stroke="#6F6A85" stroke-width="1.800" fill="none"></path><g class="boo-mov" style="transform-origin: 60px 38px; animation: boo-viento 4.6s ease-in-out infinite"><path d="M29 36.500Q60 41 91 35.500L95 90H25z" fill="#F3F0F7"></path><g stroke="#CFC8DB" stroke-width="2.400" stroke-linecap="round" fill="none"><path d="M40 46q-2 20-4 40M79 46q3 20 4 40M60 72q1 8 0 16"></path></g><ellipse class="boo-mov" style="animation: boo-ruedo 1.7s ease-in-out infinite -0.00s" cx="31" cy="89.5" rx="6.8" ry="4.6" fill="#F3F0F7"></ellipse><ellipse class="boo-mov" style="animation: boo-ruedo 1.7s ease-in-out infinite -0.42s" cx="42.6" cy="89.5" rx="6.8" ry="4.6" fill="#F3F0F7"></ellipse><ellipse class="boo-mov" style="animation: boo-ruedo 1.7s ease-in-out infinite -0.85s" cx="54.2" cy="89.5" rx="6.8" ry="4.6" fill="#F3F0F7"></ellipse><ellipse class="boo-mov" style="animation: boo-ruedo 1.7s ease-in-out infinite -1.27s" cx="65.8" cy="89.5" rx="6.8" ry="4.6" fill="#F3F0F7"></ellipse><ellipse class="boo-mov" style="animation: boo-ruedo 1.7s ease-in-out infinite -1.70s" cx="77.4" cy="89.5" rx="6.8" ry="4.6" fill="#F3F0F7"></ellipse><ellipse class="boo-mov" style="animation: boo-ruedo 1.7s ease-in-out infinite -2.12s" cx="89" cy="89.5" rx="6.8" ry="4.6" fill="#F3F0F7"></ellipse><ellipse cx="52" cy="58" rx="4" ry="6.200" fill="#A9C0CF"></ellipse><ellipse cx="68" cy="58" rx="4" ry="6.200" fill="#A9C0CF"></ellipse></g><g><rect x="30.4" y="31.5" width="5.200" height="12" rx="1.600" fill="#E2C48F"></rect><path d="M33 33.0v9" stroke="#A8834F" stroke-width="1.100"></path><path d="M30.4 36.5h5.200" stroke="#7B7690" stroke-width="1.300"></path></g><g><rect x="57.4" y="33" width="5.200" height="12" rx="1.600" fill="#E2C48F"></rect><path d="M60 34.5v9" stroke="#A8834F" stroke-width="1.100"></path><path d="M57.4 38h5.200" stroke="#7B7690" stroke-width="1.300"></path></g><g><rect x="84.4" y="30.5" width="5.200" height="12" rx="1.600" fill="#E2C48F"></rect><path d="M87 32.0v9" stroke="#A8834F" stroke-width="1.100"></path><path d="M84.4 35.5h5.200" stroke="#7B7690" stroke-width="1.300"></path></g></g>`,
-  horaNervioso: `<path d="M-4 104q64-14 128 0v20H-4z" fill="#2C7F77"></path><g class="boo-mov" style="transform-origin: 60px 100px; animation: hb-tirita 2.4s ease-in-out infinite"><path d="M60 26c-15 0-22 10-23 25c-1 18-6 34-9 50q5.500 4.500 10.700 0q5.300 4.500 10.700 0q5.300 4.500 10.600 0q5.300 4.500 10.600 0q5.400 4.500 10.700 0q5.200 4.500 10.700 0c-3-16-8-32-9-50c-1-15-8-25-23-25z" fill="#F3F0F7"></path><path d="M46 66q-2 18-5 30M74 66q2 18 5 30" stroke="#CFC8DB" stroke-width="2.400" stroke-linecap="round" fill="none"></path><g fill="#1C1830" class="boo-mov" style="animation: hb-reojo 4.8s ease-in-out infinite"><ellipse cx="52" cy="48" rx="3.4" ry="5.6"></ellipse><ellipse cx="66" cy="48" rx="3.4" ry="5.6"></ellipse></g><path d="M46.500 40.500l8-3M72 40.500l-8-3" stroke="#CFC8DB" stroke-width="2.400" stroke-linecap="round"></path><path class="boo-mov" style="animation: hb-gota 2.4s ease-in infinite" d="M79 38q5 7 0 9.500q-5-2.500 0-9.500z" fill="#62B4D6"></path><g transform="translate(58 78) scale(0.92)"><path d="M-12 13l-5 7M12 13l5 7" stroke="#7B7690" stroke-width="4" stroke-linecap="round"></path><circle cx="-12" cy="-16" r="6" fill="#B98A1E"></circle><circle cx="12" cy="-16" r="6" fill="#B98A1E"></circle><circle r="18.500" fill="#E9B949"></circle><circle r="13.800" fill="#FFF8E6"></circle><path d="M0 0V-9M0 0l6.500 4" stroke="#1C1830" stroke-width="2.800" stroke-linecap="round" fill="none"></path></g><ellipse cx="40" cy="79" rx="6" ry="5.3" fill="#F3F0F7" stroke="#CFC8DB" stroke-width="1.800"></ellipse><ellipse cx="76" cy="79" rx="6" ry="5.3" fill="#F3F0F7" stroke="#CFC8DB" stroke-width="1.800"></ellipse></g>`,
-  hola: `<rect x="10" y="-5" width="220" height="220" fill="#25213F"></rect><circle cx="58" cy="84" r="2" fill="#EAD9A6"></circle><circle cx="84" cy="52" r="1.6" fill="#EAD9A6"></circle><circle cx="176" cy="70" r="2.2" fill="#EAD9A6"></circle><circle cx="196" cy="112" r="1.6" fill="#EAD9A6"></circle><circle cx="150" cy="44" r="1.6" fill="#EAD9A6"></circle><circle cx="48" cy="126" r="1.6" fill="#EAD9A6"></circle><path d="M10 168q110-14 220 0v50H10z" fill="#15122A"></path><g class="boo-mov" style="transform-origin: 160px 128px; animation: esc-saluda 3.2s ease-in-out infinite"><path d="M150 128Q176 120 184 92" stroke="#CFC8DB" stroke-width="19" stroke-linecap="round"></path><path d="M150 128Q176 120 184 92" stroke="#F3F0F7" stroke-width="16" stroke-linecap="round"></path></g><g transform="translate(38 24) scale(1.38)"><path d="M60 16c-19 0-28 13-29 31c-1 20-4 38-9 57q7 5 13 0q6 5 12.500 0q6 5 12.500 0q6 5 12.500 0q6 5 12.500 0q6 5 13 0c-5-19-8-37-9-57c-1-18-10-31-29-31z" fill="#F3F0F7"></path><path d="M42 72q-2 14-5 26M78 72q2 14 5 26" stroke="#CFC8DB" stroke-width="2.400" stroke-linecap="round"></path><g fill="#1C1830" class="boo-mov" style="transform-origin: 60px 45px; animation: esc-ojos 6s linear infinite"><ellipse cx="51" cy="45" rx="4.600" ry="7.400"></ellipse><ellipse cx="69" cy="45" rx="4.600" ry="7.400"></ellipse></g></g>
+  far: `<g fill="#EAD9A6"><circle cx="32" cy="34" r="1.600"></circle><circle cx="58" cy="20" r="1.200"></circle><circle cx="84" cy="36" r="1.800"></circle><circle cx="47" cy="50" r="1"></circle><circle cx="96" cy="58" r="1.200"></circle><circle cx="20" cy="62" r="1.200"></circle></g><path d="M-4 104q64-14 128 0v20H-4z" fill="#15122A"></path><g class="boo-anim" style="animation: boo-stroll 16s ease-in-out infinite"><g class="boo-anim" style="animation: boo-float 2.6s ease-in-out infinite"><g transform="translate(50 62) scale(.42)"><g class="boo-anim" style="transform-origin: 60px 100px; animation: boo-lean 16s ease-in-out infinite"><path d="M60 26c-15 0-22 10-23 25c-1 18-6 34-9 50h64c-3-16-8-32-9-50c-1-15-8-25-23-25z" fill="#F3F0F7"></path><g stroke="#CFC8DB" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M46 62q-2 20-6 36M75 60q2 20 5 38M61 74q0 12-1 24"></path></g><ellipse class="boo-anim" style="animation: boo-hem 1.6s ease-in-out infinite -0.00s" cx="34" cy="100.5" rx="6.4" ry="4.6" fill="#F3F0F7"></ellipse><ellipse class="boo-anim" style="animation: boo-hem 1.6s ease-in-out infinite -0.40s" cx="44.5" cy="100.5" rx="6.4" ry="4.6" fill="#F3F0F7"></ellipse><ellipse class="boo-anim" style="animation: boo-hem 1.6s ease-in-out infinite -0.80s" cx="55" cy="100.5" rx="6.4" ry="4.6" fill="#F3F0F7"></ellipse><ellipse class="boo-anim" style="animation: boo-hem 1.6s ease-in-out infinite -1.20s" cx="65" cy="100.5" rx="6.4" ry="4.6" fill="#F3F0F7"></ellipse><ellipse class="boo-anim" style="animation: boo-hem 1.6s ease-in-out infinite -1.60s" cx="75.5" cy="100.5" rx="6.4" ry="4.6" fill="#F3F0F7"></ellipse><ellipse class="boo-anim" style="animation: boo-hem 1.6s ease-in-out infinite -2.00s" cx="86" cy="100.5" rx="6.4" ry="4.6" fill="#F3F0F7"></ellipse><g fill="#1C1830" class="boo-anim" style="animation: boo-gaze 16s ease-in-out infinite"><ellipse cx="53" cy="50" rx="3.2" ry="5.2"></ellipse><ellipse cx="67" cy="50" rx="3.2" ry="5.2"></ellipse></g></g></g></g></g>`,
+  peeking: `<path d="M-4 104q64-14 128 0v20H-4z" fill="#15122A"></path><g class="boo-anim" style="animation: boo-peek 6s ease-in-out infinite"><g class="boo-anim" style="animation: boo-float 2.6s ease-in-out infinite"><g transform="translate(35 12) rotate(-9 60 100)"><path d="M60 26c-15 0-22 10-23 25c-1 18-6 34-9 50h64c-3-16-8-32-9-50c-1-15-8-25-23-25z" fill="#F3F0F7"></path><g class="boo-anim" style="transform-origin: 60px 62px; animation: boo-sway 3.2s ease-in-out infinite" stroke="#CFC8DB" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M46 62q-2 20-6 36M75 60q2 20 5 38M61 74q0 12-1 24"></path></g><ellipse class="boo-anim" style="animation: boo-hem 1.6s ease-in-out infinite -0.00s" cx="34" cy="100.5" rx="6.4" ry="4.6" fill="#F3F0F7"></ellipse><ellipse class="boo-anim" style="animation: boo-hem 1.6s ease-in-out infinite -0.40s" cx="44.5" cy="100.5" rx="6.4" ry="4.6" fill="#F3F0F7"></ellipse><ellipse class="boo-anim" style="animation: boo-hem 1.6s ease-in-out infinite -0.80s" cx="55" cy="100.5" rx="6.4" ry="4.6" fill="#F3F0F7"></ellipse><ellipse class="boo-anim" style="animation: boo-hem 1.6s ease-in-out infinite -1.20s" cx="65" cy="100.5" rx="6.4" ry="4.6" fill="#F3F0F7"></ellipse><ellipse class="boo-anim" style="animation: boo-hem 1.6s ease-in-out infinite -1.60s" cx="75.5" cy="100.5" rx="6.4" ry="4.6" fill="#F3F0F7"></ellipse><ellipse class="boo-anim" style="animation: boo-hem 1.6s ease-in-out infinite -2.00s" cx="86" cy="100.5" rx="6.4" ry="4.6" fill="#F3F0F7"></ellipse><g fill="#1C1830" class="boo-anim" style="transform-origin: 60px 50px; animation: boo-blink 5.5s linear infinite"><ellipse cx="53" cy="50" rx="3.2" ry="5.2"></ellipse><ellipse cx="67" cy="50" rx="3.2" ry="5.2"></ellipse></g></g></g></g>`,
+  waiting: `<path d="M-4 104q64-14 128 0v20H-4z" fill="#15122A"></path><g transform="translate(0 5)"><g class="boo-anim" style="transform-origin: 60px 100px; animation: boo-suspect 7s ease-in-out infinite"><path d="M60 26c-15 0-22 10-23 25c-1 18-6 34-9 50h64c-3-16-8-32-9-50c-1-15-8-25-23-25z" fill="#F3F0F7"></path><g stroke="#CFC8DB" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M46 62q-2 20-6 36M75 60q2 20 5 38M61 74q0 12-1 24"></path></g><ellipse class="boo-anim" style="animation: boo-hem 1.6s ease-in-out infinite -0.00s" cx="34" cy="100.5" rx="6.4" ry="4.6" fill="#F3F0F7"></ellipse><ellipse class="boo-anim" style="animation: boo-hem 1.6s ease-in-out infinite -0.40s" cx="44.5" cy="100.5" rx="6.4" ry="4.6" fill="#F3F0F7"></ellipse><ellipse class="boo-anim" style="animation: boo-hem 1.6s ease-in-out infinite -0.80s" cx="55" cy="100.5" rx="6.4" ry="4.6" fill="#F3F0F7"></ellipse><ellipse class="boo-anim" style="animation: boo-hem 1.6s ease-in-out infinite -1.20s" cx="65" cy="100.5" rx="6.4" ry="4.6" fill="#F3F0F7"></ellipse><ellipse class="boo-anim" style="animation: boo-hem 1.6s ease-in-out infinite -1.60s" cx="75.5" cy="100.5" rx="6.4" ry="4.6" fill="#F3F0F7"></ellipse><ellipse class="boo-anim" style="animation: boo-hem 1.6s ease-in-out infinite -2.00s" cx="86" cy="100.5" rx="6.4" ry="4.6" fill="#F3F0F7"></ellipse><g fill="#1C1830" class="boo-anim" style="animation: boo-watch 7s ease-in-out infinite"><ellipse cx="53" cy="50" rx="3.2" ry="5.2"></ellipse><ellipse cx="67" cy="50" rx="3.2" ry="5.2"></ellipse></g><path d="M44 41H76V48.800L60 49.800L44 47.600Z" fill="#F3F0F7"></path><path d="M48 47.800l10 1.200M73 46.200l-11 .4" stroke="#CFC8DB" stroke-width="1.800" stroke-linecap="round" fill="none"></path></g></g>`,
+  sitting: `<path d="M-4 104q64-14 128 0v20H-4z" fill="#15122A"></path><g stroke="#E2C48F" stroke-linecap="round" fill="none"><path d="M80 34v56M99 32v78" stroke-width="5"></path><path d="M80 38h19M80 51h19M80 64h19" stroke-width="5"></path><path d="M46 89h53M50 89v20M84 89v16" stroke-width="5"></path></g><path d="M62 22c-14 0-20 10-21 23c-1 12-4 20-8 30c-6 2-10 9-10 31q6 4 11 0q6 4 12 0l3-18h33c3 0 5-2 5-7c0-13-4-21-5-36c-1-14-6-23-20-23z" fill="#F3F0F7"></path><g stroke="#CFC8DB" stroke-width="2.400" stroke-linecap="round" fill="none"><path d="M46 62q-3 14-8 24"></path></g><g fill="#1C1830" class="boo-anim" style="transform-origin: 62px 45px; animation: boo-sip-eyes 8s ease-in-out infinite"><path d="M50.500 43h8a4 4.600 0 0 1-8 0zM65.500 43h8a4 4.600 0 0 1-8 0z"></path></g><g class="boo-anim" style="animation: boo-sip 8s linear infinite"><g class="boo-anim" style="animation: boo-sip-steam 8s ease-in-out infinite"><path class="boo-anim" style="animation: boo-steam 2.8s ease-out infinite 0s" d="M57.5 65q-2.400-2.400 0-4.800t0-4.800" stroke="#B5ACC9" stroke-width="1.800" stroke-linecap="round" fill="none"></path><path class="boo-anim" style="animation: boo-steam 2.8s ease-out infinite -1.4s" d="M64 65q-2.400-2.400 0-4.800t0-4.800" stroke="#B5ACC9" stroke-width="1.800" stroke-linecap="round" fill="none"></path></g><path d="M69 71.500q5.500 0 5.500 4t-5.500 4" stroke="#1C1830" stroke-width="2.800" fill="none"></path><path d="M53 68h16v11a4.500 4.500 0 0 1-4.500 4.500h-7a4.500 4.500 0 0 1-4.500-4.500z" fill="#1C1830"></path></g><g transform="translate(77 57)"><g class="boo-anim" style="transform-origin: 0px 0px; transform: rotate(61.88deg); animation: boo-arm 8s linear infinite"><path d="M0 0H12.500" stroke="#CFC8DB" stroke-width="12.4" stroke-linecap="round" fill="none"></path><g transform="translate(12.500 0)"><g class="boo-anim" style="transform-origin: 0px 0px; transform: rotate(81.91deg); animation: boo-elbow 8s linear infinite"><path d="M0 0H13.500" stroke="#CFC8DB" stroke-width="12.4" stroke-linecap="round" fill="none"></path></g></g></g></g><circle cx="75.500" cy="57" r="6.200" fill="#F3F0F7"></circle><g transform="translate(77 57)"><g class="boo-anim" style="transform-origin: 0px 0px; transform: rotate(61.88deg); animation: boo-arm 8s linear infinite"><path d="M0 0H12.500" stroke="#F3F0F7" stroke-width="10" stroke-linecap="round" fill="none"></path><g transform="translate(12.500 0)"><g class="boo-anim" style="transform-origin: 0px 0px; transform: rotate(81.91deg); animation: boo-elbow 8s linear infinite"><path d="M0 0H13.500" stroke="#F3F0F7" stroke-width="10" stroke-linecap="round" fill="none"></path></g></g></g></g>`,
+  looming: `<circle cx="60" cy="60" r="62" fill="#4E0F1C"></circle><circle cx="60" cy="56" r="44" fill="#A3243A" opacity=".55"></circle><g class="boo-anim" style="animation: boo-lurk 2.6s ease-in-out infinite"><g class="boo-anim" style="transform-origin: 60px 110px; animation: boo-rock 5.2s ease-in-out infinite"><g class="boo-anim" style="transform-origin: 60px 110px; animation: boo-lunge 7s ease-in-out infinite"><path d="M60 14c-27 0-35 21-37 48c-1 24-6 46-12 64h98c-6-18-11-40-12-64c-2-27-10-48-37-48z" fill="#F3F0F7"></path><g stroke="#CFC8DB" stroke-width="2.600" stroke-linecap="round" fill="none"><path class="boo-anim" style="transform-origin: 60px 40px; animation: boo-sway 3.2s ease-in-out infinite" d="M33 40q-3 12-3 24M87 40q3 12 3 24"></path><path d="M60 18v10M48 21q-3 5-4 9M72 21q3 5 4 9"></path></g><path d="M36 50q3-10 12-9q9 2 8 12q-1 10-10 10q-10 0-10-13zM84 50q-3-10-12-9q-9 2-8 12q1 10 10 10q10 0 10-13z" fill="#1C1830"></path><g fill="#E8745A" class="boo-anim" style="animation: boo-ember 7s ease-in-out infinite"><circle cx="47" cy="53" r="2.600"></circle><circle cx="73" cy="53" r="2.600"></circle></g><g class="boo-anim" style="transform-origin: 60px 72px; animation: boo-scream 7s ease-in-out infinite"><path d="M44 74q4-4 8-2l4-2 4 3 5-3 4 3q5-1 7 2q5 16-3 27q-6 7-13 7t-13-7q-8-11-3-28z" fill="#1C1830"></path><path d="M52 72v9M60 73v13M69 73v7" stroke="#F3F0F7" stroke-width="1.800" stroke-linecap="round" fill="none"></path></g></g></g></g><g class="boo-anim" style="animation: boo-lurk 2.6s ease-in-out infinite -1s"><g class="boo-anim" style="transform-origin: 0px 120px; animation: boo-hands 7s ease-in-out infinite"><path d="M-4 136V96C-3 78 2 62 6 50c1.500-4 6-3 6 1l0 11 4-17c1-4 6-3.500 6 .5l-1 16 6-13c2-4 7-2 6 2c-4 14-7 34-8 84z" fill="#F3F0F7" stroke="#CFC8DB" stroke-width="2"></path></g><g transform="translate(120 0) scale(-1 1)"><g class="boo-anim" style="transform-origin: 0px 120px; animation: boo-hands 7s ease-in-out infinite"><path d="M-4 136V96C-3 78 2 62 6 50c1.500-4 6-3 6 1l0 11 4-17c1-4 6-3.500 6 .5l-1 16 6-13c2-4 7-2 6 2c-4 14-7 34-8 84z" fill="#F3F0F7" stroke="#CFC8DB" stroke-width="2"></path></g></g></g>`,
+  hung: `<circle cx="95" cy="22" r="11" fill="#F7E7BC"></circle><g fill="#E6EEF3" class="boo-anim" style="animation: boo-cloud 18s ease-in-out infinite"><ellipse cx="24" cy="20" rx="13" ry="4.500"></ellipse><ellipse cx="31" cy="16.500" rx="8" ry="4.500"></ellipse></g><path d="M-4 108q64-8 128 0v16H-4z" fill="#8FA9BC"></path><path d="M9 26v86M113 24v88" stroke="#6F6A85" stroke-width="3.600" stroke-linecap="round"></path><g class="boo-anim" style="transform-origin: 60px 30px; animation: boo-line 4.6s ease-in-out infinite"><path d="M9 32Q60 44 113 30" stroke="#6F6A85" stroke-width="1.800" fill="none"></path><g class="boo-anim" style="transform-origin: 60px 38px; animation: boo-wind 4.6s ease-in-out infinite"><path d="M29 36.500Q60 41 91 35.500L95 90H25z" fill="#F3F0F7"></path><g stroke="#CFC8DB" stroke-width="2.400" stroke-linecap="round" fill="none"><path d="M40 46q-2 20-4 40M79 46q3 20 4 40M60 72q1 8 0 16"></path></g><ellipse class="boo-anim" style="animation: boo-hem 1.7s ease-in-out infinite -0.00s" cx="31" cy="89.5" rx="6.8" ry="4.6" fill="#F3F0F7"></ellipse><ellipse class="boo-anim" style="animation: boo-hem 1.7s ease-in-out infinite -0.42s" cx="42.6" cy="89.5" rx="6.8" ry="4.6" fill="#F3F0F7"></ellipse><ellipse class="boo-anim" style="animation: boo-hem 1.7s ease-in-out infinite -0.85s" cx="54.2" cy="89.5" rx="6.8" ry="4.6" fill="#F3F0F7"></ellipse><ellipse class="boo-anim" style="animation: boo-hem 1.7s ease-in-out infinite -1.27s" cx="65.8" cy="89.5" rx="6.8" ry="4.6" fill="#F3F0F7"></ellipse><ellipse class="boo-anim" style="animation: boo-hem 1.7s ease-in-out infinite -1.70s" cx="77.4" cy="89.5" rx="6.8" ry="4.6" fill="#F3F0F7"></ellipse><ellipse class="boo-anim" style="animation: boo-hem 1.7s ease-in-out infinite -2.12s" cx="89" cy="89.5" rx="6.8" ry="4.6" fill="#F3F0F7"></ellipse><ellipse cx="52" cy="58" rx="4" ry="6.200" fill="#A9C0CF"></ellipse><ellipse cx="68" cy="58" rx="4" ry="6.200" fill="#A9C0CF"></ellipse></g><g><rect x="30.4" y="31.5" width="5.200" height="12" rx="1.600" fill="#E2C48F"></rect><path d="M33 33.0v9" stroke="#A8834F" stroke-width="1.100"></path><path d="M30.4 36.5h5.200" stroke="#7B7690" stroke-width="1.300"></path></g><g><rect x="57.4" y="33" width="5.200" height="12" rx="1.600" fill="#E2C48F"></rect><path d="M60 34.5v9" stroke="#A8834F" stroke-width="1.100"></path><path d="M57.4 38h5.200" stroke="#7B7690" stroke-width="1.300"></path></g><g><rect x="84.4" y="30.5" width="5.200" height="12" rx="1.600" fill="#E2C48F"></rect><path d="M87 32.0v9" stroke="#A8834F" stroke-width="1.100"></path><path d="M84.4 35.5h5.200" stroke="#7B7690" stroke-width="1.300"></path></g></g>`,
+  clockNervous: `<path d="M-4 104q64-14 128 0v20H-4z" fill="#2C7F77"></path><g class="boo-anim" style="transform-origin: 60px 100px; animation: hb-shiver 2.4s ease-in-out infinite"><path d="M60 26c-15 0-22 10-23 25c-1 18-6 34-9 50q5.500 4.500 10.700 0q5.300 4.500 10.700 0q5.300 4.500 10.600 0q5.300 4.500 10.600 0q5.400 4.500 10.700 0q5.200 4.500 10.700 0c-3-16-8-32-9-50c-1-15-8-25-23-25z" fill="#F3F0F7"></path><path d="M46 66q-2 18-5 30M74 66q2 18 5 30" stroke="#CFC8DB" stroke-width="2.400" stroke-linecap="round" fill="none"></path><g fill="#1C1830" class="boo-anim" style="animation: hb-sideeye 4.8s ease-in-out infinite"><ellipse cx="52" cy="48" rx="3.4" ry="5.6"></ellipse><ellipse cx="66" cy="48" rx="3.4" ry="5.6"></ellipse></g><path d="M46.500 40.500l8-3M72 40.500l-8-3" stroke="#CFC8DB" stroke-width="2.400" stroke-linecap="round"></path><path class="boo-anim" style="animation: hb-drop 2.4s ease-in infinite" d="M79 38q5 7 0 9.500q-5-2.500 0-9.500z" fill="#62B4D6"></path><g transform="translate(58 78) scale(0.92)"><path d="M-12 13l-5 7M12 13l5 7" stroke="#7B7690" stroke-width="4" stroke-linecap="round"></path><circle cx="-12" cy="-16" r="6" fill="#B98A1E"></circle><circle cx="12" cy="-16" r="6" fill="#B98A1E"></circle><circle r="18.500" fill="#E9B949"></circle><circle r="13.800" fill="#FFF8E6"></circle><path d="M0 0V-9M0 0l6.500 4" stroke="#1C1830" stroke-width="2.800" stroke-linecap="round" fill="none"></path></g><ellipse cx="40" cy="79" rx="6" ry="5.3" fill="#F3F0F7" stroke="#CFC8DB" stroke-width="1.800"></ellipse><ellipse cx="76" cy="79" rx="6" ry="5.3" fill="#F3F0F7" stroke="#CFC8DB" stroke-width="1.800"></ellipse></g>`,
+  hello: `<rect x="10" y="-5" width="220" height="220" fill="#25213F"></rect><circle cx="58" cy="84" r="2" fill="#EAD9A6"></circle><circle cx="84" cy="52" r="1.6" fill="#EAD9A6"></circle><circle cx="176" cy="70" r="2.2" fill="#EAD9A6"></circle><circle cx="196" cy="112" r="1.6" fill="#EAD9A6"></circle><circle cx="150" cy="44" r="1.6" fill="#EAD9A6"></circle><circle cx="48" cy="126" r="1.6" fill="#EAD9A6"></circle><path d="M10 168q110-14 220 0v50H10z" fill="#15122A"></path><g class="boo-anim" style="transform-origin: 160px 128px; animation: sc-wave 3.2s ease-in-out infinite"><path d="M150 128Q176 120 184 92" stroke="#CFC8DB" stroke-width="19" stroke-linecap="round"></path><path d="M150 128Q176 120 184 92" stroke="#F3F0F7" stroke-width="16" stroke-linecap="round"></path></g><g transform="translate(38 24) scale(1.38)"><path d="M60 16c-19 0-28 13-29 31c-1 20-4 38-9 57q7 5 13 0q6 5 12.500 0q6 5 12.500 0q6 5 12.500 0q6 5 12.500 0q6 5 13 0c-5-19-8-37-9-57c-1-18-10-31-29-31z" fill="#F3F0F7"></path><path d="M42 72q-2 14-5 26M78 72q2 14 5 26" stroke="#CFC8DB" stroke-width="2.400" stroke-linecap="round"></path><g fill="#1C1830" class="boo-anim" style="transform-origin: 60px 45px; animation: sc-eyes 6s linear infinite"><ellipse cx="51" cy="45" rx="4.600" ry="7.400"></ellipse><ellipse cx="69" cy="45" rx="4.600" ry="7.400"></ellipse></g></g>
 `,
-  vuela: `<g stroke="#D9D2F0" stroke-width="3" stroke-linecap="round"><path class="boo-mov" style="animation: estela 1.4s linear infinite" d="M43 97v11"></path><path class="boo-mov" style="animation: estela 1.4s linear infinite -.5s" d="M60 101v12"></path><path class="boo-mov" style="animation: estela 1.4s linear infinite -.9s" d="M77 97v11"></path></g><path d="M50 19l10-9 10 9" stroke="#FFD27A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path><g class="boo-mov" style="animation: sube 2.2s ease-in-out infinite"><g transform="translate(9 9) scale(.85)"><path d="M42 60Q31 52 32 34M78 60Q89 52 88 34" stroke="#CFC8DB" stroke-width="14.500" stroke-linecap="round"></path><path class="brazo" d="M42 60Q31 52 32 34M78 60Q89 52 88 34" stroke="#F3F0F7" stroke-width="12" stroke-linecap="round"></path><path d="M60 26c-15 0-22 10-23 25c-1 16-2 27 3 38q2 7 7 5q5-3 7 4q5 8 11 0q3-7 8-4q5 2 7-5c5-11 4-22 4-38c-1-15-9-25-24-25z" fill="#F3F0F7"></path><path d="M46 66q-1 12 3 21M75 66q1 12-3 21" stroke="#CFC8DB" stroke-width="2.400" stroke-linecap="round"></path><g fill="#1C1830"><ellipse cx="53" cy="45" rx="3.800" ry="6"></ellipse><ellipse cx="67" cy="45" rx="3.800" ry="6"></ellipse></g></g></g>`,
-  cerradura: `<defs><clipPath id="ojo-cerradura"><path d="M120 38a42 42 0 0 0-19 79.500L88 178h64l-13-60.500A42 42 0 0 0 120 38z"></path></clipPath></defs><rect x="10" y="-5" width="220" height="220" fill="#8F6240"></rect><path d="M62-5v220M120-5v220M178-5v220" stroke="#7A5233" stroke-width="3"></path><path d="M120 38a42 42 0 0 0-19 79.500L88 178h64l-13-60.500A42 42 0 0 0 120 38z" fill="#E9B949" stroke="#E9B949" stroke-width="16" stroke-linejoin="round"></path><g clip-path="url(#ojo-cerradura)"><rect x="70" y="30" width="100" height="160" fill="#1C1830"></rect><g transform="translate(48 32) scale(1.2)"><path d="M60 16c-19 0-28 13-29 31c-1 20-4 38-9 57q7 5 13 0q6 5 12.500 0q6 5 12.500 0q6 5 12.500 0q6 5 12.500 0q6 5 13 0c-5-19-8-37-9-57c-1-18-10-31-29-31z" fill="#F3F0F7"></path><g><g><g fill="#1C1830"><ellipse cx="51" cy="45" rx="4.600" ry="7.400"></ellipse><ellipse cx="69" cy="45" rx="4.600" ry="7.400"></ellipse></g><ellipse cx="52.6" cy="41.600" rx="1.300" ry="1.900" fill="#FFFFFF"></ellipse><ellipse cx="70.6" cy="41.600" rx="1.300" ry="1.900" fill="#FFFFFF"></ellipse></g></g><g><path d="M43 34h34v8.500l-13 1.500-4-1-4 2-13-2.500z" fill="#F3F0F7"></path><path d="M44.500 42.800l12 2.200M76 40.500l-12 1.500" stroke="#CFC8DB" stroke-width="2.200" stroke-linecap="round"></path></g></g></g>`,
+  flying: `<g stroke="#D9D2F0" stroke-width="3" stroke-linecap="round"><path class="boo-anim" style="animation: trail 1.4s linear infinite" d="M43 97v11"></path><path class="boo-anim" style="animation: trail 1.4s linear infinite -.5s" d="M60 101v12"></path><path class="boo-anim" style="animation: trail 1.4s linear infinite -.9s" d="M77 97v11"></path></g><path d="M50 19l10-9 10 9" stroke="#FFD27A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path><g class="boo-anim" style="animation: rise 2.2s ease-in-out infinite"><g transform="translate(9 9) scale(.85)"><path d="M42 60Q31 52 32 34M78 60Q89 52 88 34" stroke="#CFC8DB" stroke-width="14.500" stroke-linecap="round"></path><path class="arm" d="M42 60Q31 52 32 34M78 60Q89 52 88 34" stroke="#F3F0F7" stroke-width="12" stroke-linecap="round"></path><path d="M60 26c-15 0-22 10-23 25c-1 16-2 27 3 38q2 7 7 5q5-3 7 4q5 8 11 0q3-7 8-4q5 2 7-5c5-11 4-22 4-38c-1-15-9-25-24-25z" fill="#F3F0F7"></path><path d="M46 66q-1 12 3 21M75 66q1 12-3 21" stroke="#CFC8DB" stroke-width="2.400" stroke-linecap="round"></path><g fill="#1C1830"><ellipse cx="53" cy="45" rx="3.800" ry="6"></ellipse><ellipse cx="67" cy="45" rx="3.800" ry="6"></ellipse></g></g></g>`,
+  keyhole: `<defs><clipPath id="keyhole-clip"><path d="M120 38a42 42 0 0 0-19 79.500L88 178h64l-13-60.500A42 42 0 0 0 120 38z"></path></clipPath></defs><rect x="10" y="-5" width="220" height="220" fill="#8F6240"></rect><path d="M62-5v220M120-5v220M178-5v220" stroke="#7A5233" stroke-width="3"></path><path d="M120 38a42 42 0 0 0-19 79.500L88 178h64l-13-60.500A42 42 0 0 0 120 38z" fill="#E9B949" stroke="#E9B949" stroke-width="16" stroke-linejoin="round"></path><g clip-path="url(#keyhole-clip)"><rect x="70" y="30" width="100" height="160" fill="#1C1830"></rect><g transform="translate(48 32) scale(1.2)"><path d="M60 16c-19 0-28 13-29 31c-1 20-4 38-9 57q7 5 13 0q6 5 12.500 0q6 5 12.500 0q6 5 12.500 0q6 5 12.500 0q6 5 13 0c-5-19-8-37-9-57c-1-18-10-31-29-31z" fill="#F3F0F7"></path><g><g><g fill="#1C1830"><ellipse cx="51" cy="45" rx="4.600" ry="7.400"></ellipse><ellipse cx="69" cy="45" rx="4.600" ry="7.400"></ellipse></g><ellipse cx="52.6" cy="41.600" rx="1.300" ry="1.900" fill="#FFFFFF"></ellipse><ellipse cx="70.6" cy="41.600" rx="1.300" ry="1.900" fill="#FFFFFF"></ellipse></g></g><g><path d="M43 34h34v8.500l-13 1.500-4-1-4 2-13-2.500z" fill="#F3F0F7"></path><path d="M44.500 42.800l12 2.200M76 40.500l-12 1.500" stroke="#CFC8DB" stroke-width="2.200" stroke-linecap="round"></path></g></g></g>`,
 };
 </script>
 <script>
-// Cada texto en español, con su inglés y su portugués de Brasil. Usan las mismas palabras de la app.
-const TEXTOS = {
+// Each Spanish text with its English and Brazilian Portuguese. They use the same words as the app.
+const TEXTS = {
 'To-Boo: app de recordatorios para Android, gratis y sin anuncios': ['To-Boo: free reminder app for Android, with no ads', 'To-Boo: app de lembretes para Android, grátis e sem anúncios'],
 'App de recordatorios para Android, gratis y sin anuncios. Te dice cuándo hiciste algo por última vez, qué está por vencer y dónde guardaste cada objeto.': ['A free reminder app for Android, with no ads. It tells you when you last did something, what’s about to expire and where you put each item.', 'App de lembretes para Android, grátis e sem anúncios. Mostra quando você fez algo pela última vez, o que está para vencer e onde guardou cada objeto.'],
 'Idioma': ['Language', 'Idioma'],
@@ -472,261 +472,262 @@ const TEXTOS = {
 </script>
 <script>
 {
-// El APK sale de la última Release del repositorio público: el archivo se llama siempre To-Boo.apk. Vacío: el botón avisa que es de ejemplo.
-const ENLACES = {
+// The APK comes from the latest Release of the public repository: the file is always named To-Boo.apk. If empty, the button says it is a sample.
+const LINKS = {
   apk: 'https://github.com/Lepe-Dev/lepe-dev.github.io/releases/latest/download/To-Boo.apk',
   'Mercado Pago': {'$2.000': '', '$5.000': '', 'Otro monto': ''},
   PayPal: {'US$3': '', 'US$5': '', 'Otro monto': ''},
 };
 const $ = id => document.getElementById(id);
 
-// Las telas de lib/boo/sabanas.dart: [pliegue, ojos de la tendida].
-const SABANAS = {blanca: null, flores: ['#D9C3AE', '#6F8CA3'], cerezas: ['#E3B9BF', '#6F8CA3'], franela: ['#86A68A', '#557088'], mezclilla: ['#55739C', '#35496A'], remendada: ['#CDBFA3', '#6F8CA3']};
-let sabana = 'blanca';
+// The fabrics in lib/boo/sabanas.dart: [fold, eyes of the hung sheet]. Sheet names, claro and oscuro stay in
+// Spanish: they are saved in each browser and are part of the image names.
+const SHEETS = {blanca: null, flores: ['#D9C3AE', '#6F8CA3'], cerezas: ['#E3B9BF', '#6F8CA3'], franela: ['#86A68A', '#557088'], mezclilla: ['#55739C', '#35496A'], remendada: ['#CDBFA3', '#6F8CA3']};
+let sheet = 'blanca';
 {
-  const tela = (id, dentro, lado = 120) => `<pattern id="${id}" width="${lado}" height="${lado}" patternUnits="userSpaceOnUse">${dentro}</pattern>`;
+  const fabric = (id, inner, side = 120) => `<pattern id="${id}" width="${side}" height="${side}" patternUnits="userSpaceOnUse">${inner}</pattern>`;
   const base = c => `<path fill="${c}" d="M0 0h120v120H0z"/>`;
-  // Reparte un motivo en filas alternadas, también por la cara.
-  const repartir = motivo => {
+  // Scatters a motif in staggered rows, over the face too.
+  const scatter = motif => {
     let r = '';
     for (let f = 0; 6 + f * 15.2 < 118; f++) for (let i = 0, x; (x = 6 + i * 19 + (f % 2 ? 9.5 : 0)) < 118; i++) {
       const y = 6 + f * 15.2;
-      r += `<g transform="translate(${x} ${y})">${motivo((i + f) % 2 == 0)}</g>`;
+      r += `<g transform="translate(${x} ${y})">${motif((i + f) % 2 == 0)}</g>`;
     }
     return r;
   };
-  const flor = par => '<path d="M4.5 2.5q2 .3 2.8 2" fill="none" stroke="#9BB58C" stroke-width="1.5" stroke-linecap="round"/>' +
-    [0, 1, 2, 3, 4].map(i => { const g = (i / 5 - .25) * 2 * Math.PI; return `<circle cx="${2.2 * Math.cos(g)}" cy="${2.2 * Math.sin(g)}" r="1.9" fill="${par ? '#DE98A6' : '#A99BD0'}"/>`; }).join('') + '<circle r="1.3" fill="#E3B04B"/>';
-  const cereza = () => '<path d="M-2.6 2.6Q0 0 1-4Q2.4 0 2.6 1.8" fill="none" stroke="#7F9E6C" stroke-width="1.1" stroke-linecap="round"/><ellipse rx="2.1" ry="1.1" fill="#8FB07B" transform="translate(3.2 -3.7) rotate(18)"/><circle cx="-2.6" cy="2.6" r="2.4" fill="#C9485B"/><circle cx="2.6" cy="1.8" r="2.4" fill="#C9485B"/>';
-  const jean = '<path d="' + Array.from({length: 80}, (_, i) => `M${i * 3 - 120} 120l120-120`).join('') + '" stroke="#8AA4CA" stroke-width=".9"/>';
-  const bolsillo = (x, y) => `<g transform="translate(${x} ${y})"><path d="M0 0h16v12l-8 5-8-5z" fill="#6380AC" stroke="#6380AC" stroke-width="2.5" stroke-linejoin="round"/><path d="M0 0h16v12l-8 5-8-5zM0 3.5h16" fill="none" stroke="#E0A458" stroke-width="1.05" stroke-dasharray="2.2 1.5"/></g>`;
-  const COLORES = [['#E2C06C', '#A8812F', 12], ['#93B2C8', '#527A95', -9], ['#D99A83', '#9E5A42', 8]];
-  const parches = lista => lista.map(([x, y, w, h], i) => `<g transform="rotate(${COLORES[i][2]} ${x + w / 2} ${y + h / 2})"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="${COLORES[i][0]}"/><rect x="${x + 1.5}" y="${y + 1.5}" width="${w - 3}" height="${h - 3}" fill="none" stroke="${COLORES[i][1]}" stroke-width="1.05" stroke-dasharray="2 1.6"/></g>`).join('');
-  const azul = [37, 70, 15, 14], teja = [68, 72, 14, 17];
-  const cortes = {normal: [[63, 29, 12, 10], azul, teja], cerradura: [[63, 21, 12, 10], azul, teja], hola: [[63, 21, 12, 10], azul, teja], encima: [[63, 22, 13, 11], [27, 84, 13, 13], [81, 76, 13, 16]], tendida: [[66, 72, 12, 10], [37, 66, 15, 14], [76, 48, 12, 14]], liso: []};
+  const flower = even => '<path d="M4.5 2.5q2 .3 2.8 2" fill="none" stroke="#9BB58C" stroke-width="1.5" stroke-linecap="round"/>' +
+    [0, 1, 2, 3, 4].map(i => { const g = (i / 5 - .25) * 2 * Math.PI; return `<circle cx="${2.2 * Math.cos(g)}" cy="${2.2 * Math.sin(g)}" r="1.9" fill="${even ? '#DE98A6' : '#A99BD0'}"/>`; }).join('') + '<circle r="1.3" fill="#E3B04B"/>';
+  const cherry = () => '<path d="M-2.6 2.6Q0 0 1-4Q2.4 0 2.6 1.8" fill="none" stroke="#7F9E6C" stroke-width="1.1" stroke-linecap="round"/><ellipse rx="2.1" ry="1.1" fill="#8FB07B" transform="translate(3.2 -3.7) rotate(18)"/><circle cx="-2.6" cy="2.6" r="2.4" fill="#C9485B"/><circle cx="2.6" cy="1.8" r="2.4" fill="#C9485B"/>';
+  const denim = '<path d="' + Array.from({length: 80}, (_, i) => `M${i * 3 - 120} 120l120-120`).join('') + '" stroke="#8AA4CA" stroke-width=".9"/>';
+  const pocket = (x, y) => `<g transform="translate(${x} ${y})"><path d="M0 0h16v12l-8 5-8-5z" fill="#6380AC" stroke="#6380AC" stroke-width="2.5" stroke-linejoin="round"/><path d="M0 0h16v12l-8 5-8-5zM0 3.5h16" fill="none" stroke="#E0A458" stroke-width="1.05" stroke-dasharray="2.2 1.5"/></g>`;
+  const COLORS = [['#E2C06C', '#A8812F', 12], ['#93B2C8', '#527A95', -9], ['#D99A83', '#9E5A42', 8]];
+  const patches = list => list.map(([x, y, w, h], i) => `<g transform="rotate(${COLORS[i][2]} ${x + w / 2} ${y + h / 2})"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="${COLORS[i][0]}"/><rect x="${x + 1.5}" y="${y + 1.5}" width="${w - 3}" height="${h - 3}" fill="none" stroke="${COLORS[i][1]}" stroke-width="1.05" stroke-dasharray="2 1.6"/></g>`).join('');
+  const blue = [37, 70, 15, 14], rust = [68, 72, 14, 17];
+  const cuts = {normal: [[63, 29, 12, 10], blue, rust], keyhole: [[63, 21, 12, 10], blue, rust], hello: [[63, 21, 12, 10], blue, rust], looming: [[63, 22, 13, 11], [27, 84, 13, 13], [81, 76, 13, 16]], hung: [[66, 72, 12, 10], [37, 66, 15, 14], [76, 48, 12, 14]], plain: []};
   document.body.insertAdjacentHTML('beforeend', '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>' +
-    tela('t-flores', base('#FAF1E6') + repartir(flor)) + tela('t-cerezas', base('#FBE8E8') + repartir(cereza)) +
-    tela('t-franela', '<path fill="#EDF0E2" d="M0 0h15v15H0z"/><path fill="#8DB295" opacity=".55" d="M0 0h6.6v15H0z"/><path fill="#8DB295" opacity=".55" d="M0 0h15v6.6H0z"/><path fill="#C9735F" opacity=".7" d="M10.3 0h1.1v15h-1.1zM0 10.300h15v1.100H0z"/>', 15) +
-    [['normal', 67, 70], ['sentado', 53, 67.5], ['encima', 79, 82], ['liso']].map(([c, x, y]) => tela('t-mezclilla-' + c, base('#7693BC') + jean + (x ? bolsillo(x, y) : ''))).join('') +
-    Object.entries(cortes).map(([c, l]) => tela('t-remendada-' + c, base('#F1EADB') + parches(l))).join('') + '</defs></svg>');
+    fabric('t-flores', base('#FAF1E6') + scatter(flower)) + fabric('t-cerezas', base('#FBE8E8') + scatter(cherry)) +
+    fabric('t-franela', '<path fill="#EDF0E2" d="M0 0h15v15H0z"/><path fill="#8DB295" opacity=".55" d="M0 0h6.6v15H0z"/><path fill="#8DB295" opacity=".55" d="M0 0h15v6.6H0z"/><path fill="#C9735F" opacity=".7" d="M10.3 0h1.1v15h-1.1zM0 10.300h15v1.100H0z"/>', 15) +
+    [['normal', 67, 70], ['sitting', 53, 67.5], ['looming', 79, 82], ['plain']].map(([c, x, y]) => fabric('t-mezclilla-' + c, base('#7693BC') + denim + (x ? pocket(x, y) : ''))).join('') +
+    Object.entries(cuts).map(([c, l]) => fabric('t-remendada-' + c, base('#F1EADB') + patches(l))).join('') + '</defs></svg>');
 }
-function vestir(svg, p, sabana) {
-  if (!SABANAS[sabana]) return svg;
-  const [pliegue, ojos] = SABANAS[sabana];
-  const tela = corte => {
-    if (!['mezclilla', 'remendada'].includes(sabana)) return `url(#t-${sabana})`;
-    const id = `t-${sabana}-${corte}`;
-    return `url(#${document.getElementById(id) ? id : `t-${sabana}-normal`})`;
+function dress(svg, p, sheet) {
+  if (!SHEETS[sheet]) return svg;
+  const [fold, eyes] = SHEETS[sheet];
+  const fabric = cut => {
+    if (!['mezclilla', 'remendada'].includes(sheet)) return `url(#t-${sheet})`;
+    const id = `t-${sheet}-${cut}`;
+    return `url(#${document.getElementById(id) ? id : `t-${sheet}-normal`})`;
   };
-  // Las manos y los brazos llevan la tela sola, y los dientes quedan blancos.
+  // Hands and arms get the plain fabric, and the teeth stay white.
   svg = svg.replace(/<(?:path|circle|ellipse)\b[^>]*#F3F0F7[^>]*>/g, x =>
-      /d="M52 72v9/.test(x) ? x : x.replace('#F3F0F7', tela(/d="M0 0H1|d="M-4 136|cx="75\.500"|cy="79"|d="M150 128Q|class="brazo"/.test(x) ? 'liso' : p))).replaceAll('#CFC8DB', pliegue);
-  return p === 'tendida' ? svg.replaceAll('#A9C0CF', ojos) : svg;
+      /d="M52 72v9/.test(x) ? x : x.replace('#F3F0F7', fabric(/d="M0 0H1|d="M-4 136|cx="75\.500"|cy="79"|d="M150 128Q|class="arm"/.test(x) ? 'plain' : p))).replaceAll('#CFC8DB', fold);
+  return p === 'hung' ? svg.replaceAll('#A9C0CF', eyes) : svg;
 }
-const dibujo = (p, s = sabana) => `<svg viewBox="${['cerradura', 'hola'].includes(p) ? '20 5 200 200' : '0 0 120 120'}" fill="none" aria-hidden="true">${vestir(BOOS[p], p, s)}</svg>`;
+const drawing = (p, s = sheet) => `<svg viewBox="${['keyhole', 'hello'].includes(p) ? '20 5 200 200' : '0 0 120 120'}" fill="none" aria-hidden="true">${dress(BOOS[p], p, s)}</svg>`;
 
-// Los mismos tramos de la app: faltan n días, y negativo es atraso.
-const ESTADOS = {
-  lejos: ['#25213F', '#F4F0FA'], asoma: ['#EAD9A6', '#1F1B33'], espera: ['#D9744C', '#1F1B33'],
-  sentado: ['#B4323A', '#FFFFFF'], encima: ['#4E0F1C', '#FFFFFF'], tendida: ['#C4D5E0', '#1F1B33'],
+// Same ranges as the app: n days left, negative when late.
+const STATES = {
+  far: ['#25213F', '#F4F0FA'], peeking: ['#EAD9A6', '#1F1B33'], waiting: ['#D9744C', '#1F1B33'],
+  sitting: ['#B4323A', '#FFFFFF'], looming: ['#4E0F1C', '#FFFFFF'], hung: ['#C4D5E0', '#1F1B33'],
 };
-const pose = n => n > 7 ? 'lejos' : n >= 0 ? 'asoma' : n >= -5 ? 'espera' : n >= -10 ? 'sentado' : 'encima';
-const guardado = k => { try { return localStorage.getItem(k); } catch { return null; } };
-const guardar = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+const pose = n => n > 7 ? 'far' : n >= 0 ? 'peeking' : n >= -5 ? 'waiting' : n >= -10 ? 'sitting' : 'looming';
+const saved = k => { try { return localStorage.getItem(k); } catch { return null; } };
+const save = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
 
-// Como la app: el idioma del equipo, y si no es ninguno de los tres, inglés.
-// En es/, en/ y pt/ (los arma publicar.dart) el idioma es el de la página.
-const fijo = document.documentElement.dataset.idioma;
-let idioma = fijo ?? [guardado('idioma'), ...navigator.languages.map(x => x.slice(0, 2)), 'en'].find(x => ['es', 'en', 'pt'].includes(x));
-const T = x => idioma === 'es' ? x : TEXTOS[x]?.[idioma === 'en' ? 0 : 1] ?? (console.warn('Sin traducir:', x), x);
-const frase = n => n > 1 ? T('En {n} días').replace('{n}', n) : n == 1 ? T('Toca mañana') : n == 0 ? T('Toca hoy') : n == -1 ? T('Tocaba ayer') : T('{n} días tarde').replace('{n}', -n);
+// Like the app: the device language, or English if it is none of the three.
+// In es/, en/ and pt/ (built by publish.dart) the language is the one of the page.
+const fixed = document.documentElement.dataset.language;
+let language = fixed ?? [saved('idioma'), ...navigator.languages.map(x => x.slice(0, 2)), 'en'].find(x => ['es', 'en', 'pt'].includes(x));
+const T = x => language === 'es' ? x : TEXTS[x]?.[language === 'en' ? 0 : 1] ?? (console.warn('Missing translation:', x), x);
+const phrase = n => n > 1 ? T('En {n} días').replace('{n}', n) : n == 1 ? T('Toca mañana') : n == 0 ? T('Toca hoy') : n == -1 ? T('Tocaba ayer') : T('{n} días tarde').replace('{n}', -n);
 
-// Se guarda el texto en español de cada parte, para poder traducirla de nuevo.
-// Las páginas de cada idioma ya vienen traducidas: se busca de qué texto salió.
-const partes = [];
-const original = fijo && fijo !== 'es' ? Object.fromEntries(Object.entries(TEXTOS).map(([x, t]) => [t[fijo === 'en' ? 0 : 1], x])) : {};
-const enEspanol = x => original[x] ?? x;
-const rama = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-while (rama.nextNode()) {
-  const n = rama.currentNode, x = n.data.trim();
-  if (x && !n.parentElement.closest('script,select,output,[data-fijo]') && !['To-Boo'].includes(x)) partes.push([v => n.data = n.data.replace(n.data.trim(), v), enEspanol(x)]);
+// Keeps the Spanish text of each part, so it can be translated again.
+// Language pages are already translated: look up the text each one came from.
+const parts = [];
+const original = fixed && fixed !== 'es' ? Object.fromEntries(Object.entries(TEXTS).map(([x, t]) => [t[fixed === 'en' ? 0 : 1], x])) : {};
+const toSpanish = x => original[x] ?? x;
+const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+while (walker.nextNode()) {
+  const n = walker.currentNode, x = n.data.trim();
+  if (x && !n.parentElement.closest('script,select,output,[data-fixed]') && !['To-Boo'].includes(x)) parts.push([v => n.data = n.data.replace(n.data.trim(), v), toSpanish(x)]);
 }
-for (const a of ['alt', 'aria-label']) for (const e of document.querySelectorAll(`[${a}]`)) if (e.getAttribute(a)) partes.push([v => e.setAttribute(a, v), enEspanol(e.getAttribute(a))]);
-for (const e of document.querySelectorAll('[href*="subject=Prob"],[href*="subject=Idea"]')) partes.push([v => e.href = v, enEspanol(e.getAttribute('href'))]);
-const resumen = document.querySelector('[name=description]');
-partes.push([v => resumen.content = v, enEspanol(resumen.content)], [v => document.title = v, enEspanol(document.title)]);
-let actual = '', hecho = false, reloj;
+for (const a of ['alt', 'aria-label']) for (const e of document.querySelectorAll(`[${a}]`)) if (e.getAttribute(a)) parts.push([v => e.setAttribute(a, v), toSpanish(e.getAttribute(a))]);
+for (const e of document.querySelectorAll('[href*="subject=Prob"],[href*="subject=Idea"]')) parts.push([v => e.href = v, toSpanish(e.getAttribute('href'))]);
+const summary = document.querySelector('[name=description]');
+parts.push([v => summary.content = v, toSpanish(summary.content)], [v => document.title = v, toSpanish(document.title)]);
+let current = '', done = false, timer;
 
-function mostrar(p, texto, lleno, deslizar) {
-  const [campo, letra] = ESTADOS[p], e = $('escena');
-  document.body.style.setProperty('--campo', campo);
-  document.body.style.setProperty('--letra', letra);
-  $('estado').textContent = texto;
-  $('avance').style.strokeDashoffset = lleno === 1 ? 0 : 101 - lleno * 100;
-  $('avance').style.opacity = lleno ? 1 : 0;
-  $('hecho').textContent = hecho ? T('Deshacer') : T('Ya lo hice');
-  if (p === actual) return;
-  actual = p;
-  clearTimeout(reloj);
-  e.classList.remove('marcando');
-  if (!deslizar) { e.innerHTML = dibujo(p); return; }
-  // Uno sale por un lado mientras el otro entra por el contrario.
+function show(p, text, filled, slide) {
+  const [backdrop, ink] = STATES[p], e = $('scene');
+  document.body.style.setProperty('--backdrop', backdrop);
+  document.body.style.setProperty('--ink', ink);
+  $('status').textContent = text;
+  $('progress').style.strokeDashoffset = filled === 1 ? 0 : 101 - filled * 100;
+  $('progress').style.opacity = filled ? 1 : 0;
+  $('done').textContent = done ? T('Deshacer') : T('Ya lo hice');
+  if (p === current) return;
+  current = p;
+  clearTimeout(timer);
+  e.classList.remove('marking');
+  if (!slide) { e.innerHTML = drawing(p); return; }
+  // One leaves on one side while the other enters from the opposite one.
   while (e.children.length > 1) e.firstChild.remove();
-  const sale = e.firstChild;
-  e.insertAdjacentHTML('beforeend', dibujo(p));
-  const entra = e.lastChild;
-  entra.style.transform = `translateY(${-100 * deslizar}%)`;
-  entra.getBoundingClientRect();
-  e.classList.add('marcando');
-  sale.style.transform = `translateY(${100 * deslizar}%)`;
-  entra.style.transform = 'none';
-  reloj = setTimeout(() => { sale.remove(); e.classList.remove('marcando'); }, 1250);
+  const leaving = e.firstChild;
+  e.insertAdjacentHTML('beforeend', drawing(p));
+  const entering = e.lastChild;
+  entering.style.transform = `translateY(${-100 * slide}%)`;
+  entering.getBoundingClientRect();
+  e.classList.add('marking');
+  leaving.style.transform = `translateY(${100 * slide}%)`;
+  entering.style.transform = 'none';
+  timer = setTimeout(() => { leaving.remove(); e.classList.remove('marking'); }, 1250);
 }
-function dia(deslizar) {
-  const n = -$('dia').value;
-  $('dia').setAttribute('aria-valuetext', frase(n));
-  mostrar(pose(n), frase(n), n > 0 ? 1 - n / 90 : 1, deslizar);
+function updateDay(slide) {
+  const n = -$('day').value;
+  $('day').setAttribute('aria-valuetext', phrase(n));
+  show(pose(n), phrase(n), n > 0 ? 1 - n / 90 : 1, slide);
 }
-$('dia').oninput = () => { hecho = false; dia(); };
-$('hecho').onclick = () => {
-  hecho = !hecho;
-  if (hecho) mostrar('tendida', T('Hecho hoy'), 0, 1); else dia(-1);
+$('day').oninput = () => { done = false; updateDay(); };
+$('done').onclick = () => {
+  done = !done;
+  if (done) show('hung', T('Hecho hoy'), 0, 1); else updateDay(-1);
 };
 
-function enlace(boton, url) {
-  boton.href = url || '#';
-  boton.onclick = url ? null : ev => { ev.preventDefault(); $('ejemplo').showModal(); };
+function setLink(button, url) {
+  button.href = url || '#';
+  button.onclick = url ? null : ev => { ev.preventDefault(); $('sample').showModal(); };
 }
-// Botones donde siempre hay uno elegido.
-function opciones(caja, lista, elegida, contenido, alElegir) {
-  caja.replaceChildren(...lista.map(x => {
+// Buttons where one is always chosen.
+function choices(box, list, chosen, content, onPick) {
+  box.replaceChildren(...list.map(x => {
     const b = document.createElement('button');
     b.type = 'button';
-    b.innerHTML = contenido(x);
-    b.setAttribute('aria-pressed', x === elegida);
+    b.innerHTML = content(x);
+    b.setAttribute('aria-pressed', x === chosen);
     b.onclick = () => {
-      for (const o of caja.children) o.setAttribute('aria-pressed', o === b);
-      alElegir(x);
+      for (const o of box.children) o.setAttribute('aria-pressed', o === b);
+      onPick(x);
     };
     return b;
   }));
-  alElegir(elegida);
+  onPick(chosen);
 }
 
-const MONEDAS = {'Dólares': 'PayPal', 'Pesos chilenos': 'Mercado Pago'};
-const enChile = /^(America\/(Santiago|Punta_Arenas|Coyhaique)|Pacific\/Easter)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone);
-let moneda = enChile ? 'Pesos chilenos' : 'Dólares', monto;
+const CURRENCIES = {'Dólares': 'PayPal', 'Pesos chilenos': 'Mercado Pago'};
+const inChile = /^(America\/(Santiago|Punta_Arenas|Coyhaique)|Pacific\/Easter)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone);
+let currency = inChile ? 'Pesos chilenos' : 'Dólares', amount;
 
-// El nombre de la sábana es el nombre de su botón, que ya viene traducido.
-const elegidaAntes = guardado('sabana');
-if (elegidaAntes in SABANAS) sabana = elegidaAntes;
-function tela(b) {
-  for (const o of $('telas').children) o.setAttribute('aria-pressed', o === b);
-  $('tela').innerHTML = dibujo('hola');
-  $('nombre-tela').textContent = b.getAttribute('aria-label');
+// The sheet name is the label of its button, which is already translated.
+const savedSheet = saved('sabana');
+if (savedSheet in SHEETS) sheet = savedSheet;
+function showSheet(b) {
+  for (const o of $('swatches').children) o.setAttribute('aria-pressed', o === b);
+  $('sheet-preview').innerHTML = drawing('hello');
+  $('sheet-name').textContent = b.getAttribute('aria-label');
 }
-// Viste a los Boo que no cambian de pose; el de la portada va en mostrar().
-function vestirTodos() {
-  for (const [id, p] of [['reloj', 'horaNervioso'], ['cerradura', 'cerradura'], ['pie-boo', 'lejos'], ['subir', 'vuela']]) $(id).innerHTML = dibujo(p);
-  actual = '';
-  if (hecho) mostrar('tendida', T('Hecho hoy'), 0); else dia();
+// Dresses every Boo with a fixed pose; the one in the hero is drawn by show().
+function dressAll() {
+  for (const [id, p] of [['clock', 'clockNervous'], ['keyhole', 'keyhole'], ['footer-boo', 'far'], ['back-to-top', 'flying']]) $(id).innerHTML = drawing(p);
+  current = '';
+  if (done) show('hung', T('Hecho hoy'), 0); else updateDay();
 }
-Object.keys(SABANAS).forEach((s, i) => {
-  const b = $('telas').children[i];
-  b.dataset.sabana = s;
-  b.innerHTML = dibujo('hola', s);
-  b.onclick = () => { sabana = s; guardar('sabana', s); tela(b); vestirTodos(); pantallas(); };
+Object.keys(SHEETS).forEach((s, i) => {
+  const b = $('swatches').children[i];
+  b.dataset.sheet = s;
+  b.innerHTML = drawing('hello', s);
+  b.onclick = () => { sheet = s; save('sabana', s); showSheet(b); dressAll(); updateScreens(); };
 });
 
-function aportes() {
-  tela(document.querySelector(`[data-sabana=${sabana}]`));
-  opciones($('moneda'), Object.keys(MONEDAS), moneda, T, x => {
-    moneda = x;
-    const medio = MONEDAS[x], montos = Object.keys(ENLACES[medio]);
-    $('donde').textContent = T('Se paga en la página de {medio}. Esta página no ve ni guarda tus datos.').replace('{medio}', medio);
-    opciones($('montos'), montos, montos.includes(monto) ? monto : montos[0], T, m => {
-      monto = m;
-      $('aportar-boton').textContent = m === 'Otro monto' ? T('Elegir el monto') : T('Aportar {monto}').replace('{monto}', () => T(m));
-      enlace($('aportar-boton'), ENLACES[medio][m]);
+function contributions() {
+  showSheet(document.querySelector(`[data-sheet=${sheet}]`));
+  choices($('currency'), Object.keys(CURRENCIES), currency, T, x => {
+    currency = x;
+    const provider = CURRENCIES[x], amounts = Object.keys(LINKS[provider]);
+    $('payment-note').textContent = T('Se paga en la página de {medio}. Esta página no ve ni guarda tus datos.').replace('{medio}', provider);
+    choices($('amounts'), amounts, amounts.includes(amount) ? amount : amounts[0], T, m => {
+      amount = m;
+      $('contribute-button').textContent = m === 'Otro monto' ? T('Elegir el monto') : T('Aportar {monto}').replace('{monto}', () => T(m));
+      setLink($('contribute-button'), LINKS[provider][m]);
     });
   });
 }
 
-// Claro u oscuro: el del equipo, hasta que la persona elija otro.
-const equipo = matchMedia('(prefers-color-scheme: dark)');
-let modo = guardado('modo');
-function pantallas() {
-  const oscuro = modo ? modo === 'oscuro' : equipo.matches;
-  if (modo) document.documentElement.dataset.tema = modo;
-  $('modo').setAttribute('aria-checked', oscuro);
-  for (const i of document.querySelectorAll('[data-ver]')) i.hidden = i.dataset.ver !== `${idioma} ${oscuro ? 'oscuro' : 'claro'} ${sabana}`;
+// Light or dark: follows the device until the visitor picks one.
+const system = matchMedia('(prefers-color-scheme: dark)');
+let mode = saved('modo');
+function updateScreens() {
+  const dark = mode ? mode === 'oscuro' : system.matches;
+  if (mode) document.documentElement.dataset.theme = mode;
+  $('mode').setAttribute('aria-checked', dark);
+  for (const i of document.querySelectorAll('[data-screen]')) i.hidden = i.dataset.screen !== `${language} ${dark ? 'oscuro' : 'claro'} ${sheet}`;
 }
-$('modo').onclick = () => {
-  modo = $('modo').getAttribute('aria-checked') === 'true' ? 'claro' : 'oscuro';
-  guardar('modo', modo);
-  pantallas();
+$('mode').onclick = () => {
+  mode = $('mode').getAttribute('aria-checked') === 'true' ? 'claro' : 'oscuro';
+  save('modo', mode);
+  updateScreens();
 };
-equipo.onchange = pantallas;
+system.onchange = updateScreens;
 
-function traducir() {
-  document.documentElement.lang = idioma === 'pt' ? 'pt-BR' : idioma;
-  $('idioma').value = idioma;
-  for (const [poner, x] of partes) poner(T(x));
-  vestirTodos();
-  aportes();
-  pantallas();
+function translate() {
+  document.documentElement.lang = language === 'pt' ? 'pt-BR' : language;
+  $('language').value = language;
+  for (const [apply, x] of parts) apply(T(x));
+  dressAll();
+  contributions();
+  updateScreens();
 }
-$('idioma').onchange = () => { idioma = $('idioma').value; guardar('idioma', idioma); if (fijo) location.href = `../${idioma}/`; else traducir(); };
+$('language').onchange = () => { language = $('language').value; save('idioma', language); if (fixed) location.href = `../${language}/`; else translate(); };
 
-// Los enlaces a una sección bajan de a poco, salvo que el equipo pida menos movimiento.
-let bajada;
-// Lo que la barra tapa al quedar pegada: en el teléfono, solo la fila de enlaces.
-const tapa = () => $('barra').offsetHeight + parseFloat(getComputedStyle($('barra')).top);
-function ir(meta) {
-  const desde = scrollY, cuanto = meta === $('portada') ? -desde : meta.getBoundingClientRect().top - tapa(), dura = Math.min(1100, 500 + Math.abs(cuanto) / 8);
-  cancelAnimationFrame(bajada);
-  meta.tabIndex = -1;
-  meta.focus({preventScroll: true});
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return scrollTo(0, desde + cuanto);
-  let parte;
-  const paso = t => {
-    const x = Math.min(1, (t - (parte ??= t)) / dura);
-    scrollTo(0, desde + cuanto * (x < .5 ? 4 * x ** 3 : 1 - (2 - 2 * x) ** 3 / 2));
-    if (x < 1) bajada = requestAnimationFrame(paso);
+// Links to a section scroll smoothly, unless the device asks for less motion.
+let scrolling;
+// How much the sticky bar covers: on phones, only the row of links.
+const barHeight = () => $('bar').offsetHeight + parseFloat(getComputedStyle($('bar')).top);
+function goTo(target) {
+  const from = scrollY, distance = target === $('hero') ? -from : target.getBoundingClientRect().top - barHeight(), duration = Math.min(1100, 500 + Math.abs(distance) / 8);
+  cancelAnimationFrame(scrolling);
+  target.tabIndex = -1;
+  target.focus({preventScroll: true});
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return scrollTo(0, from + distance);
+  let begin;
+  const step = t => {
+    const x = Math.min(1, (t - (begin ??= t)) / duration);
+    scrollTo(0, from + distance * (x < .5 ? 4 * x ** 3 : 1 - (2 - 2 * x) ** 3 / 2));
+    if (x < 1) scrolling = requestAnimationFrame(step);
   };
-  bajada = requestAnimationFrame(paso);
+  scrolling = requestAnimationFrame(step);
 }
-for (const a of document.querySelectorAll('a[href^="#"]:not([id])')) a.onclick = ev => { ev.preventDefault(); ir(document.querySelector(a.getAttribute('href'))); };
+for (const a of document.querySelectorAll('a[href^="#"]:not([id])')) a.onclick = ev => { ev.preventDefault(); goTo(document.querySelector(a.getAttribute('href'))); };
 
-// La barra toma el color de la página al pasar la portada, y ahí aparece Boo para volver.
-const subir = $('subir');
-function alMover() {
-  $('barra').classList.toggle('pasada', $('portada').getBoundingClientRect().bottom <= tapa());
-  if (!subir.classList.contains('vuela')) subir.classList.toggle('fuera', scrollY < innerHeight * .8);
+// Past the hero, the bar takes the page color and Boo shows up to go back.
+const backToTop = $('back-to-top');
+function onMove() {
+  $('bar').classList.toggle('scrolled', $('hero').getBoundingClientRect().bottom <= barHeight());
+  if (!backToTop.classList.contains('flying')) backToTop.classList.toggle('away', scrollY < innerHeight * .8);
 }
-addEventListener('scroll', alMover, {passive: true});
-addEventListener('resize', alMover);
-subir.onclick = () => {
-  subir.classList.add('vuela');
-  ir($('portada'));
-  // Ya salió por arriba: vuelve a su lugar sin que se vea el regreso.
+addEventListener('scroll', onMove, {passive: true});
+addEventListener('resize', onMove);
+backToTop.onclick = () => {
+  backToTop.classList.add('flying');
+  goTo($('hero'));
+  // Already off the top: put it back in place without showing the way back.
   setTimeout(() => {
-    subir.style.transition = 'none';
-    subir.classList.remove('vuela');
-    alMover();
-    subir.getBoundingClientRect();
-    subir.style.transition = '';
+    backToTop.style.transition = 'none';
+    backToTop.classList.remove('flying');
+    onMove();
+    backToTop.getBoundingClientRect();
+    backToTop.style.transition = '';
   }, 1200);
 };
-// Si la persona mueve la página, manda ella.
-for (const e of ['wheel', 'touchstart', 'keydown']) addEventListener(e, () => cancelAnimationFrame(bajada), {passive: true});
+// If the visitor scrolls, the visitor wins.
+for (const e of ['wheel', 'touchstart', 'keydown']) addEventListener(e, () => cancelAnimationFrame(scrolling), {passive: true});
 
-enlace($('bajar'), ENLACES.apk);
-traducir();
-alMover();
+setLink($('download-button'), LINKS.apk);
+translate();
+onMove();
 }
 </script>
-<!-- Cuenta las visitas sin cookies. El panel está en clepedev.goatcounter.com. -->
+<!-- Counts visits without cookies. The dashboard is at clepedev.goatcounter.com. -->
 <script data-goatcounter="https://clepedev.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
