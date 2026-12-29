@@ -69,7 +69,9 @@ nav svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;strok
 [aria-checked=true] .moon,[aria-checked=false] .sun{display:none}
 :root[data-theme=claro]{color-scheme:light}:root[data-theme=oscuro]{color-scheme:dark}
 nav a{text-decoration:none;padding:10px 0}
-nav a:hover{text-decoration:underline;text-underline-offset:5px}
+/* The underline says where you are; hovering only dims the link */
+nav a[aria-current]{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+@media(hover:hover){nav a:hover{opacity:.7}}
 .columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:center}
 .hero .columns{padding:clamp(12px,3vw,40px) max(5vw,20px,(100% - 1120px)/2) clamp(48px,6vw,80px)}
 .hero .text>p{font-size:19px;margin:22px 0 30px;max-width:30em}
@@ -702,11 +704,15 @@ function goTo(target) {
 for (const a of document.querySelectorAll('a[href^="#"]:not([id])')) a.onclick = ev => { ev.preventDefault(); goTo(document.querySelector(a.getAttribute('href'))); };
 
 // Past the hero, the bar takes the color of the section below it and Boo shows up to go back.
-const backToTop = $('back-to-top'), sections = [...document.querySelectorAll('section,footer')].reverse();
+const backToTop = $('back-to-top'), sections = [...document.querySelectorAll('section,footer')].reverse(), menu = [...document.querySelectorAll('.links a')];
 function onMove() {
   // The extra pixel covers the rounding when a link stops right at a section.
   const line = barHeight() + 1, below = sections.find(x => x.offsetParent && x.getBoundingClientRect().top <= line);
   if (below) $('bar').dataset.over = below.dataset.bar ?? 'page'; else delete $('bar').dataset.over;
+  // The menu marks the last linked section reached. At the very bottom it is the last one, even if it never got to the bar.
+  const bottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+  const here = menu.findLast(a => bottom || document.querySelector(a.hash).getBoundingClientRect().top <= line);
+  for (const a of menu) if (a === here) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
   if (!backToTop.classList.contains('flying')) backToTop.classList.toggle('away', scrollY < innerHeight * .8);
 }
 addEventListener('scroll', onMove, {passive: true});
