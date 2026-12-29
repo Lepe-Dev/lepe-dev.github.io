@@ -171,13 +171,17 @@ dialog p{margin:10px 0 22px}
   .links{order:1;flex-basis:100%;gap:28px}
   .circle{width:min(76vw,330px)}
   .hero .text>p{margin:16px 0 22px;font-size:18px}
-  .hero .button{display:flex;width:fit-content;margin:auto}
+  .hero .button,.download .button{display:flex;width:fit-content;margin:auto}
+  .download .note{text-align:center}
   .screens{gap:52px;justify-items:center}
   .screens>div{width:min(100%,330px)}
   .sheets-band .text{order:-1}
   .sheets-band .round{max-width:240px}
   .footer-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-  .footer-grid .round{width:108px}
+  .footer-grid .round{width:132px;margin:auto}
+  .footer-grid .motto{text-align:center}
+  .footer-grid .motto p{margin-inline:auto}
+  .footer-grid .brand{justify-content:center}
   .footer-grid .round,.footer-grid .motto{grid-column:1/-1}
 }
 @media(max-width:1320px){footer{padding-bottom:112px}}
