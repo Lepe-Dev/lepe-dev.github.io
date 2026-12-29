@@ -51,7 +51,9 @@ section:focus,#hero:focus{outline:none}
 /* Hero: its background is the color of Boo’s current state */
 .hero{background:var(--backdrop);color:var(--ink);transition:background .5s,color .3s}
 #bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(5vw,20px,(100% - 1120px)/2);background:var(--backdrop);color:var(--ink);border-bottom:1px solid transparent;transition:background .3s,color .3s}
-#bar.scrolled{background:var(--background);color:var(--text);border-color:var(--fill)}
+/* Further down it takes the color of the section below it (data-bar) */
+#bar[data-over]{background:var(--background);color:var(--text)}
+#bar[data-over=page]{border-color:var(--fill)}
 .brand{text-decoration:none;display:flex;align-items:center;gap:10px;font-size:22px;font-weight:600}
 #bar .brand,.links,.language,nav button{flex:none}
 .brand img{width:40px;height:40px;border-radius:12px}
@@ -99,12 +101,12 @@ nav a:hover{text-decoration:underline;text-underline-offset:5px}
 .phone{aspect-ratio:780/1600;border:7px solid #1F1B33;border-radius:36px;overflow:hidden;background:var(--background);width:100%;max-width:330px}
 :root .phone{border-color:light-dark(#1F1B33,#433B66)}
 
-.hours{background:#4FB0A6;color:#10262A}
+.hours,#bar[data-over=hours]{background:#4FB0A6;color:#10262A}
 .hours p{margin-top:18px;font-size:19px;max-width:30em}
 .round{width:min(100%,340px);aspect-ratio:1;border-radius:50%;overflow:hidden;margin:auto;background:#1F5562}
 .round svg,.round img{width:100%;height:100%;display:block}
 
-.night{background:#25213F;color:#F4F0FA}
+.night,#bar[data-over=night]{background:#25213F;color:#F4F0FA}
 .night p{margin-top:18px;font-size:19px;max-width:30em}
 .night ul{list-style:none;padding:0;margin:28px 0 0}
 .night li{padding:14px 0;border-top:1px solid #4a4470}
@@ -117,7 +119,7 @@ nav a:hover{text-decoration:underline;text-underline-offset:5px}
 .download .note{margin:16px 0 0}
 .beta-note{margin-top:6px;padding:18px 22px;border-radius:22px;background:var(--fill)}
 
-.sheets-band{background:light-dark(#DDD6EE,#433B66)}
+.sheets-band,#bar[data-over=sheets]{background:light-dark(#DDD6EE,#433B66)}
 .sheets-band .text>p{margin-top:18px;max-width:32em}
 .sheets-band .round{background:none;max-width:320px}
 .swatches{display:grid;grid-template-columns:repeat(6,minmax(0,56px));justify-content:center;gap:8px;margin-top:22px}
@@ -361,12 +363,12 @@ dialog p{margin:10px 0 22px}
   </div>
 </div></section>
 
-<section class="band hours"><div class="container columns">
+<section class="band hours" data-bar="hours"><div class="container columns">
   <div><h2>Si es por horas, trae reloj</h2><p>La comida del gato a las 8, a las 16 y a las 21. Boo avisa a la hora y lo marcas desde la notificación, sin abrir la app.</p></div>
   <div class="round" id="clock" style="background:#8FD3C9"></div>
 </div></section>
 
-<section class="band night"><div class="container columns">
+<section class="band night" data-bar="night"><div class="container columns">
   <div class="round" id="keyhole" role="img" aria-label="Boo mira por el ojo de una cerradura"></div>
   <div><h2>Lo tuyo no sale de tu teléfono</h2><p>To-Boo ni siquiera pide permiso para usar internet.</p>
     <ul>
@@ -390,7 +392,7 @@ dialog p{margin:10px 0 22px}
     <p class="beta-note">Todavía está en prueba. No la dejes como único recordatorio de algo importante.</p></div>
 </div></section>
 
-<section class="band sheets-band" id="sheets"><div class="container columns">
+<section class="band sheets-band" id="sheets" data-bar="sheets"><div class="container columns">
   <div><div class="round" id="sheet-preview"></div>
     <div class="swatches" id="swatches" role="group" aria-label="Sábana de Boo">
       <button type="button" aria-pressed="true" aria-label="Blanca"></button>
@@ -413,7 +415,7 @@ dialog p{margin:10px 0 22px}
     <p class="note" id="payment-note"></p></div>
 </div></section>
 
-<footer><div class="container">
+<footer data-bar="night"><div class="container">
   <div class="footer-grid">
     <div class="round" id="footer-boo"></div>
     <div class="motto"><span class="brand">To-Boo</span><p>Llegaste hasta el final. Boo también, pero viene más atrás.</p></div>
@@ -771,10 +773,12 @@ function goTo(target) {
 }
 for (const a of document.querySelectorAll('a[href^="#"]:not([id])')) a.onclick = ev => { ev.preventDefault(); goTo(document.querySelector(a.getAttribute('href'))); };
 
-// Past the hero, the bar takes the page color and Boo shows up to go back.
-const backToTop = $('back-to-top');
+// Past the hero, the bar takes the color of the section below it and Boo shows up to go back.
+const backToTop = $('back-to-top'), sections = [...document.querySelectorAll('section,footer')].reverse();
 function onMove() {
-  $('bar').classList.toggle('scrolled', $('hero').getBoundingClientRect().bottom <= barHeight());
+  // The extra pixel covers the rounding when a link stops right at a section.
+  const line = barHeight() + 1, below = sections.find(x => x.offsetParent && x.getBoundingClientRect().top <= line);
+  if (below) $('bar').dataset.over = below.dataset.bar ?? 'page'; else delete $('bar').dataset.over;
   if (!backToTop.classList.contains('flying')) backToTop.classList.toggle('away', scrollY < innerHeight * .8);
 }
 addEventListener('scroll', onMove, {passive: true});
