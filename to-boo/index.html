@@ -30,6 +30,7 @@
 :root{color-scheme:light dark;
   --fondo:light-dark(#fff,#17141F);--tinta:light-dark(#1F1B33,#F4F0FA);--suave:light-dark(#5B566B,#B8B0C8);
   --relleno:light-dark(#EFECF4,#2C2738);--borde:light-dark(#8B829C,#80778F);--boton:light-dark(#1F1B33,#F4F0FA);--sobre:light-dark(#fff,#1F1B33)}
+html{scroll-padding-top:72px}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--fondo);color:var(--tinta);font:400 17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,p{margin:0}
@@ -40,7 +41,7 @@ h3{font-size:22px;font-weight:600;line-height:1.25}
 img{max-width:100%;height:auto;display:block}
 a{color:inherit}
 button,input,select{font:inherit;color:inherit}
-section:focus{outline:none}
+section:focus,#portada:focus{outline:none}
 :focus-visible{outline:3px solid currentColor;outline-offset:3px}
 .banda{padding:clamp(56px,8vw,112px) max(5vw,20px)}
 .ancho{max-width:1120px;margin:auto}
@@ -49,11 +50,12 @@ section:focus{outline:none}
 
 /* Portada: el color de fondo es el del estado de Boo */
 .portada{background:var(--campo);color:var(--letra);transition:background .5s,color .3s}
-.portada header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px max(5vw,20px,(100% - 1120px)/2)}
-.marca{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:600}
-.portada .marca,.lengua,nav button{flex:none}
+#barra{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(5vw,20px,(100% - 1120px)/2);background:var(--campo);color:var(--letra);border-bottom:1px solid transparent;transition:background .3s,color .3s}
+#barra.pasada{background:var(--fondo);color:var(--tinta);border-color:var(--relleno)}
+.marca{text-decoration:none;display:flex;align-items:center;gap:10px;font-size:22px;font-weight:600}
+#barra .marca,.enlaces,.lengua,nav button{flex:none}
 .marca img{width:40px;height:40px;border-radius:12px}
-nav{display:flex;align-items:center;gap:24px}
+nav,.enlaces{display:flex;align-items:center;gap:24px}
 .lengua{position:relative;display:block}
 .lengua svg{position:absolute;top:12px;left:13px;width:20px;height:20px;pointer-events:none}
 .lengua .flecha{top:15px;left:auto;right:13px;width:14px;height:14px;stroke-width:3}
@@ -145,10 +147,23 @@ dialog{max-width:min(400px,calc(100vw - 40px));padding:28px;border:0;border-radi
 dialog::backdrop{background:rgba(20,16,40,.6)}
 dialog p{margin:10px 0 22px}
 
+/* Boo vuela hacia arriba: vuelve al inicio */
+#subir{position:fixed;z-index:4;right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));width:76px;height:76px;padding:0;border:0;border-radius:50%;background:#6C60A8;box-shadow:0 6px 20px rgba(20,16,40,.28);cursor:pointer;transition:transform .3s,opacity .3s,visibility .3s}
+#subir svg{display:block;width:100%;height:100%;border-radius:50%}
+#subir:hover{transform:translateY(-4px)}
+#subir.fuera{opacity:0;visibility:hidden;transform:translateY(24px)}
+#subir.vuela{transform:translateY(-110vh);transition:transform .9s cubic-bezier(.5,0,.8,.6)}
+
 @media(max-width:760px){
   .dos,.tres{grid-template-columns:minmax(0,1fr)}
-  nav a:not([href="#descargar"]){display:none}
-  nav{gap:18px}
+  /* En el teléfono quedan pegados solo los enlaces: la primera fila se va al bajar. */
+  html{scroll-padding-top:52px}
+  #barra{flex-wrap:wrap;gap:4px 18px;padding-top:12px;padding-bottom:4px;top:-60px}
+  nav{display:contents}
+  .lengua{margin-left:auto}
+  #subir{width:64px;height:64px;right:14px;bottom:14px}
+  nav button{margin-left:-6px}
+  .enlaces{order:1;flex-basis:100%;gap:28px}
   .circulo{width:min(76vw,330px)}
   .portada .texto>p{margin:16px 0 22px;font-size:18px}
   .tres{gap:52px;justify-items:center}
@@ -159,7 +174,7 @@ dialog p{margin:10px 0 22px}
   .pie .redondo{width:108px}
   .pie .redondo,.pie .lema{grid-column:1/-1}
 }
-@media(max-width:480px){nav a{display:none}}
+@media(max-width:1320px){footer{padding-bottom:112px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* Movimientos de Boo, sacados de diseno/Sabana.dc.html */
@@ -191,18 +206,19 @@ dialog p{margin:10px 0 22px}
 @keyframes boo-brasa{0%,30%,100%{opacity:.55}66%,86%{opacity:1}}
 @keyframes boo-viento{0%,100%{transform:skewX(-5deg) scaleY(1)}35%{transform:skewX(8deg) scaleY(.96)}65%{transform:skewX(3deg) scaleY(1)}}
 @keyframes boo-cordel{0%,100%{transform:translateY(0)}35%{transform:translateY(-1px)}}
+@keyframes sube{0%,100%{transform:translateY(2.5px)}50%{transform:translateY(-2.5px)}}
+@keyframes estela{0%{transform:translateY(-8px);opacity:0}40%{opacity:.8}100%{transform:translateY(12px);opacity:0}}
 @keyframes boo-nube{0%,100%{transform:translateX(-6px)}50%{transform:translateX(26px)}}
 </style>
 </head>
-<body>
-<div class="portada" id="portada" style="--campo:#B4323A;--letra:#fff">
-  <header>
-    <span class="marca"><img src="img/icono.png" width="40" height="40" alt="">To-Boo</span>
-    <nav><a href="#app">App</a><a href="#descargar">Descargar</a><a href="#sabanas">Sábanas</a>
+<body style="--campo:#B4323A;--letra:#fff">
+<header id="barra">
+  <a class="marca" href="#portada"><img src="img/icono.png" width="40" height="40" alt="">To-Boo</a>
+  <nav><div class="enlaces"><a href="#app">App</a><a href="#descargar">Descargar</a><a href="#sabanas">Sábanas</a></div>
       <span class="lengua"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 2.6 4.2 5.6 4.2 9S15 18.400 12 21c-3-2.600-4.200-5.600-4.200-9S9 5.600 12 3z"/></svg><select id="idioma" aria-label="Idioma"><option value="es" lang="es">ES</option><option value="en" lang="en">EN</option><option value="pt" lang="pt">PT</option></select><svg class="flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg></span>
       <button id="modo" type="button" role="switch" aria-label="Modo oscuro"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="sol"><circle cx="12" cy="12" r="4.2"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/></g><path class="luna" d="M19.5 14.2A8 8 0 0 1 9.8 4.5a8 8 0 1 0 9.7 9.7z"/></svg></button></nav>
-
-  </header>
+</header>
+<div class="portada" id="portada">
   <main class="dos">
     <div class="texto">
       <h1>Mientras más te atrasas, más se te acerca</h1>
@@ -405,6 +421,8 @@ dialog p{margin:10px 0 22px}
 </div></footer>
 
 
+<button id="subir" class="fuera" type="button" aria-label="Volver al inicio"></button>
+
 <dialog id="ejemplo" aria-labelledby="ej-t"><h3 id="ej-t">Este botón es de ejemplo</h3><p>La página todavía no está publicada, así que aquí no se descarga ni se cobra nada.</p><form method="dialog"><button class="boton">Entendido</button></form></dialog>
 
 <script>
@@ -419,6 +437,7 @@ const BOOS = {
   horaNervioso: `<path d="M-4 104q64-14 128 0v20H-4z" fill="#2C7F77"></path><g class="boo-mov" style="transform-origin: 60px 100px; animation: hb-tirita 2.4s ease-in-out infinite"><path d="M60 26c-15 0-22 10-23 25c-1 18-6 34-9 50q5.500 4.500 10.700 0q5.300 4.500 10.700 0q5.300 4.500 10.600 0q5.300 4.500 10.600 0q5.400 4.500 10.700 0q5.200 4.500 10.700 0c-3-16-8-32-9-50c-1-15-8-25-23-25z" fill="#F3F0F7"></path><path d="M46 66q-2 18-5 30M74 66q2 18 5 30" stroke="#CFC8DB" stroke-width="2.400" stroke-linecap="round" fill="none"></path><g fill="#1C1830" class="boo-mov" style="animation: hb-reojo 4.8s ease-in-out infinite"><ellipse cx="52" cy="48" rx="3.4" ry="5.6"></ellipse><ellipse cx="66" cy="48" rx="3.4" ry="5.6"></ellipse></g><path d="M46.500 40.500l8-3M72 40.500l-8-3" stroke="#CFC8DB" stroke-width="2.400" stroke-linecap="round"></path><path class="boo-mov" style="animation: hb-gota 2.4s ease-in infinite" d="M79 38q5 7 0 9.500q-5-2.500 0-9.500z" fill="#62B4D6"></path><g transform="translate(58 78) scale(0.92)"><path d="M-12 13l-5 7M12 13l5 7" stroke="#7B7690" stroke-width="4" stroke-linecap="round"></path><circle cx="-12" cy="-16" r="6" fill="#B98A1E"></circle><circle cx="12" cy="-16" r="6" fill="#B98A1E"></circle><circle r="18.500" fill="#E9B949"></circle><circle r="13.800" fill="#FFF8E6"></circle><path d="M0 0V-9M0 0l6.500 4" stroke="#1C1830" stroke-width="2.800" stroke-linecap="round" fill="none"></path></g><ellipse cx="40" cy="79" rx="6" ry="5.3" fill="#F3F0F7" stroke="#CFC8DB" stroke-width="1.800"></ellipse><ellipse cx="76" cy="79" rx="6" ry="5.3" fill="#F3F0F7" stroke="#CFC8DB" stroke-width="1.800"></ellipse></g>`,
   hola: `<rect x="10" y="-5" width="220" height="220" fill="#25213F"></rect><circle cx="58" cy="84" r="2" fill="#EAD9A6"></circle><circle cx="84" cy="52" r="1.6" fill="#EAD9A6"></circle><circle cx="176" cy="70" r="2.2" fill="#EAD9A6"></circle><circle cx="196" cy="112" r="1.6" fill="#EAD9A6"></circle><circle cx="150" cy="44" r="1.6" fill="#EAD9A6"></circle><circle cx="48" cy="126" r="1.6" fill="#EAD9A6"></circle><path d="M10 168q110-14 220 0v50H10z" fill="#15122A"></path><g class="boo-mov" style="transform-origin: 160px 128px; animation: esc-saluda 3.2s ease-in-out infinite"><path d="M150 128Q176 120 184 92" stroke="#CFC8DB" stroke-width="19" stroke-linecap="round"></path><path d="M150 128Q176 120 184 92" stroke="#F3F0F7" stroke-width="16" stroke-linecap="round"></path></g><g transform="translate(38 24) scale(1.38)"><path d="M60 16c-19 0-28 13-29 31c-1 20-4 38-9 57q7 5 13 0q6 5 12.500 0q6 5 12.500 0q6 5 12.500 0q6 5 12.500 0q6 5 13 0c-5-19-8-37-9-57c-1-18-10-31-29-31z" fill="#F3F0F7"></path><path d="M42 72q-2 14-5 26M78 72q2 14 5 26" stroke="#CFC8DB" stroke-width="2.400" stroke-linecap="round"></path><g fill="#1C1830" class="boo-mov" style="transform-origin: 60px 45px; animation: esc-ojos 6s linear infinite"><ellipse cx="51" cy="45" rx="4.600" ry="7.400"></ellipse><ellipse cx="69" cy="45" rx="4.600" ry="7.400"></ellipse></g></g>
 `,
+  vuela: `<g stroke="#D9D2F0" stroke-width="3" stroke-linecap="round"><path class="boo-mov" style="animation: estela 1.4s linear infinite" d="M43 97v11"></path><path class="boo-mov" style="animation: estela 1.4s linear infinite -.5s" d="M60 101v12"></path><path class="boo-mov" style="animation: estela 1.4s linear infinite -.9s" d="M77 97v11"></path></g><path d="M50 19l10-9 10 9" stroke="#FFD27A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path><g class="boo-mov" style="animation: sube 2.2s ease-in-out infinite"><g transform="translate(9 9) scale(.85)"><path d="M42 60Q31 52 32 34M78 60Q89 52 88 34" stroke="#CFC8DB" stroke-width="14.500" stroke-linecap="round"></path><path class="brazo" d="M42 60Q31 52 32 34M78 60Q89 52 88 34" stroke="#F3F0F7" stroke-width="12" stroke-linecap="round"></path><path d="M60 26c-15 0-22 10-23 25c-1 16-2 27 3 38q2 7 7 5q5-3 7 4q5 8 11 0q3-7 8-4q5 2 7-5c5-11 4-22 4-38c-1-15-9-25-24-25z" fill="#F3F0F7"></path><path d="M46 66q-1 12 3 21M75 66q1 12-3 21" stroke="#CFC8DB" stroke-width="2.400" stroke-linecap="round"></path><g fill="#1C1830"><ellipse cx="53" cy="45" rx="3.800" ry="6"></ellipse><ellipse cx="67" cy="45" rx="3.800" ry="6"></ellipse></g></g></g>`,
   cerradura: `<defs><clipPath id="ojo-cerradura"><path d="M120 38a42 42 0 0 0-19 79.500L88 178h64l-13-60.500A42 42 0 0 0 120 38z"></path></clipPath></defs><rect x="10" y="-5" width="220" height="220" fill="#8F6240"></rect><path d="M62-5v220M120-5v220M178-5v220" stroke="#7A5233" stroke-width="3"></path><path d="M120 38a42 42 0 0 0-19 79.500L88 178h64l-13-60.500A42 42 0 0 0 120 38z" fill="#E9B949" stroke="#E9B949" stroke-width="16" stroke-linejoin="round"></path><g clip-path="url(#ojo-cerradura)"><rect x="70" y="30" width="100" height="160" fill="#1C1830"></rect><g transform="translate(48 32) scale(1.2)"><path d="M60 16c-19 0-28 13-29 31c-1 20-4 38-9 57q7 5 13 0q6 5 12.500 0q6 5 12.500 0q6 5 12.500 0q6 5 12.500 0q6 5 13 0c-5-19-8-37-9-57c-1-18-10-31-29-31z" fill="#F3F0F7"></path><g><g><g fill="#1C1830"><ellipse cx="51" cy="45" rx="4.600" ry="7.400"></ellipse><ellipse cx="69" cy="45" rx="4.600" ry="7.400"></ellipse></g><ellipse cx="52.6" cy="41.600" rx="1.300" ry="1.900" fill="#FFFFFF"></ellipse><ellipse cx="70.6" cy="41.600" rx="1.300" ry="1.900" fill="#FFFFFF"></ellipse></g></g><g><path d="M43 34h34v8.500l-13 1.500-4-1-4 2-13-2.500z" fill="#F3F0F7"></path><path d="M44.500 42.800l12 2.200M76 40.500l-12 1.500" stroke="#CFC8DB" stroke-width="2.200" stroke-linecap="round"></path></g></g></g>`,
 };
 </script>
@@ -486,6 +505,7 @@ const TEXTOS = {
 'Franela': ['Flannel', 'Flanela'],
 'Mezclilla': ['Denim', 'Jeans'],
 'Remendada': ['Patched', 'Remendado'],
+'Volver al inicio': ['Back to top', 'Voltar ao início'],
 'Sábanas': ['Sheets', 'Lençóis'],
 'Cámbiale la sábana a Boo': ['Change Boo’s sheet', 'Troque o lençol do Boo'],
 'La app trae seis, todas gratis. La eliges en Ajustes y Boo la lleva puesta en todas las pantallas.': ['The app comes with six, all free. Pick one in Settings and Boo wears it on every screen.', 'O app vem com seis, todos grátis. Escolha em Ajustes e o Boo usa em todas as telas.'],
@@ -569,7 +589,7 @@ function vestir(svg, p, sabana) {
   };
   // Las manos y los brazos llevan la tela sola, y los dientes quedan blancos.
   svg = svg.replace(/<(?:path|circle|ellipse)\b[^>]*#F3F0F7[^>]*>/g, x =>
-      /d="M52 72v9/.test(x) ? x : x.replace('#F3F0F7', tela(/d="M0 0H1|d="M-4 136|cx="75\.500"|cy="79"|d="M150 128Q/.test(x) ? 'liso' : p))).replaceAll('#CFC8DB', pliegue);
+      /d="M52 72v9/.test(x) ? x : x.replace('#F3F0F7', tela(/d="M0 0H1|d="M-4 136|cx="75\.500"|cy="79"|d="M150 128Q|class="brazo"/.test(x) ? 'liso' : p))).replaceAll('#CFC8DB', pliegue);
   return p === 'tendida' ? svg.replaceAll('#A9C0CF', ojos) : svg;
 }
 const dibujo = (p, s = sabana) => `<svg viewBox="${['cerradura', 'hola'].includes(p) ? '20 5 200 200' : '0 0 120 120'}" fill="none" aria-hidden="true">${vestir(BOOS[p], p, s)}</svg>`;
@@ -608,8 +628,8 @@ let actual = '', hecho = false, reloj;
 
 function mostrar(p, texto, lleno, deslizar) {
   const [campo, letra] = ESTADOS[p], e = $('escena');
-  $('portada').style.setProperty('--campo', campo);
-  $('portada').style.setProperty('--letra', letra);
+  document.body.style.setProperty('--campo', campo);
+  document.body.style.setProperty('--letra', letra);
   $('estado').textContent = texto;
   $('avance').style.strokeDashoffset = lleno === 1 ? 0 : 101 - lleno * 100;
   $('avance').style.opacity = lleno ? 1 : 0;
@@ -676,7 +696,7 @@ function tela(b) {
 }
 // Viste a los Boo que no cambian de pose; el de la portada va en mostrar().
 function vestirTodos() {
-  for (const [id, p] of [['reloj', 'horaNervioso'], ['cerradura', 'cerradura'], ['pie-boo', 'lejos']]) $(id).innerHTML = dibujo(p);
+  for (const [id, p] of [['reloj', 'horaNervioso'], ['cerradura', 'cerradura'], ['pie-boo', 'lejos'], ['subir', 'vuela']]) $(id).innerHTML = dibujo(p);
   actual = '';
   if (hecho) mostrar('tendida', T('Hecho hoy'), 0); else dia();
 }
@@ -729,10 +749,10 @@ $('idioma').onchange = () => { idioma = $('idioma').value; guardar('idioma', idi
 
 // Los enlaces a una sección bajan de a poco, salvo que el equipo pida menos movimiento.
 let bajada;
-for (const a of document.querySelectorAll('a[href^="#"]:not([id])')) a.onclick = ev => {
-  ev.preventDefault();
-  const meta = document.querySelector(a.getAttribute('href'));
-  const desde = scrollY, cuanto = meta.getBoundingClientRect().top, dura = Math.min(1100, 500 + Math.abs(cuanto) / 8);
+// Lo que la barra tapa al quedar pegada: en el teléfono, solo la fila de enlaces.
+const tapa = () => $('barra').offsetHeight + parseFloat(getComputedStyle($('barra')).top);
+function ir(meta) {
+  const desde = scrollY, cuanto = meta === $('portada') ? -desde : meta.getBoundingClientRect().top - tapa(), dura = Math.min(1100, 500 + Math.abs(cuanto) / 8);
   cancelAnimationFrame(bajada);
   meta.tabIndex = -1;
   meta.focus({preventScroll: true});
@@ -744,12 +764,35 @@ for (const a of document.querySelectorAll('a[href^="#"]:not([id])')) a.onclick =
     if (x < 1) bajada = requestAnimationFrame(paso);
   };
   bajada = requestAnimationFrame(paso);
+}
+for (const a of document.querySelectorAll('a[href^="#"]:not([id])')) a.onclick = ev => { ev.preventDefault(); ir(document.querySelector(a.getAttribute('href'))); };
+
+// La barra toma el color de la página al pasar la portada, y ahí aparece Boo para volver.
+const subir = $('subir');
+function alMover() {
+  $('barra').classList.toggle('pasada', $('portada').getBoundingClientRect().bottom <= tapa());
+  if (!subir.classList.contains('vuela')) subir.classList.toggle('fuera', scrollY < innerHeight * .8);
+}
+addEventListener('scroll', alMover, {passive: true});
+addEventListener('resize', alMover);
+subir.onclick = () => {
+  subir.classList.add('vuela');
+  ir($('portada'));
+  // Ya salió por arriba: vuelve a su lugar sin que se vea el regreso.
+  setTimeout(() => {
+    subir.style.transition = 'none';
+    subir.classList.remove('vuela');
+    alMover();
+    subir.getBoundingClientRect();
+    subir.style.transition = '';
+  }, 1200);
 };
 // Si la persona mueve la página, manda ella.
 for (const e of ['wheel', 'touchstart', 'keydown']) addEventListener(e, () => cancelAnimationFrame(bajada), {passive: true});
 
 enlace($('bajar'), ENLACES.apk);
 traducir();
+alMover();
 }
 </script>
 </body>
