@@ -171,6 +171,7 @@ dialog p{margin:10px 0 22px}
   .links{order:1;flex-basis:100%;gap:28px}
   .circle{width:min(76vw,330px)}
   .hero .text>p{margin:16px 0 22px;font-size:18px}
+  .hero .button{display:flex;width:fit-content;margin:auto}
   .screens{gap:52px;justify-items:center}
   .screens>div{width:min(100%,330px)}
   .sheets-band .text{order:-1}
@@ -781,8 +782,8 @@ for (const a of document.querySelectorAll('a[href^="#"]:not([id])')) a.onclick =
 // Past the hero, the bar takes the color of the section below it and Boo shows up to go back.
 const backToTop = $('back-to-top'), sections = [...document.querySelectorAll('section,footer')].reverse(), menu = [...document.querySelectorAll('.links a')];
 function onMove() {
-  // The extra pixel covers the rounding when a link stops right at a section.
-  const line = barHeight() + 1, below = sections.find(x => x.offsetParent && x.getBoundingClientRect().top <= line);
+  // The two extra pixels cover the rounding when a link stops right at a section.
+  const line = barHeight() + 2, below = sections.find(x => x.offsetParent && x.getBoundingClientRect().top <= line);
   if (below) $('bar').dataset.over = below.dataset.bar ?? 'page'; else delete $('bar').dataset.over;
   // The menu marks the last linked section reached. At the very bottom it is the last one, even if it never got to the bar.
   const bottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
